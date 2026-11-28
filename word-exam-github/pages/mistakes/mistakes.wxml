@@ -1,0 +1,43 @@
+<view class="page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="mis-head">
+    <text class="kicker">MISTAKE BOOK · 错词本</text>
+    <text class="head-title">错词集中复习</text>
+    <text class="head-desc">模拟考试和正式考试答错的词会自动收进来，点 ▶ 可以听真人发音（{{accentLabel}}）。</text>
+  </view>
+
+  <view class="summary card">
+    <view class="summary-left">
+      <text class="summary-num">{{count}}</text>
+      <text class="summary-label">个待复习单词</text>
+    </view>
+    <button class="btn btn-primary summary-btn" bindtap="reviewAll">只考这些词</button>
+  </view>
+
+  <view class="mis-list" wx:if="{{count > 0}}">
+    <view class="mis-card card" wx:for="{{items}}" wx:key="id">
+      <view class="mis-row">
+        <view class="mis-word-box">
+          <text class="mis-word">{{item.word}}</text>
+          <text class="mis-ipa">{{item.ipa}}</text>
+        </view>
+        <button class="mis-play" data-index="{{index}}" bindtap="play">▶</button>
+      </view>
+      <text class="mis-cn">{{item.cn}}</text>
+      <view class="mis-foot">
+        <text class="mis-unit">{{item.unit}} · {{item.unitTitle}}</text>
+        <text class="mis-count">错 {{item.count}} 次</text>
+        <text class="mis-remove" data-id="{{item.id}}" bindtap="remove">移除</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">○</text>
+    <text class="empty-title">错词本是空的</text>
+    <text class="empty-desc">去考一场，答错的单词会自动收进这里；也可以在学习卡上点「没记住」手动加入。</text>
+    <button class="btn btn-soft empty-btn" bindtap="goStudy">去学单词</button>
+  </view>
+
+  <text class="footnote" wx:if="{{count > 0}}">移除后不再统计；首页「重置」可以一次清空全部记录</text>
+</view>

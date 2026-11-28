@@ -1,0 +1,418 @@
+.study-page {
+  background: #f4f7fb;
+}
+
+.study-head {
+  padding: 8rpx 10rpx 26rpx;
+}
+
+.kicker {
+  color: #3b6ef6;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+}
+
+.head-title {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.head-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a869c;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+/* 顶部栏：显示当前册次/单元，返回选择页 */
+.picker-bar {
+  display: flex;
+  align-items: center;
+  padding: 22rpx 26rpx;
+}
+
+.bar-info { flex: 1; min-width: 0; }
+
+.bar-unit {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.bar-progress {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+}
+
+.bar-btn {
+  min-height: 72rpx;
+  padding: 0 22rpx;
+  font-size: 24rpx;
+  white-space: nowrap;
+}
+
+/* 答题方式切换 */
+.mode-switch {
+  display: flex;
+  margin: 24rpx 0 0;
+  padding: 8rpx;
+  border-radius: 18rpx;
+  background: #e9eff9;
+}
+
+.ms-item {
+  flex: 1;
+  padding: 18rpx 0;
+  border-radius: 14rpx;
+  color: #6c7b96;
+  font-size: 26rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ms-on {
+  background: #ffffff;
+  color: #2f5ede;
+  box-shadow: 0 4rpx 14rpx rgba(28, 48, 92, 0.08);
+}
+
+/* ---------- 作答区 ---------- */
+.quiz-card {
+  margin-top: 24rpx;
+  padding: 36rpx;
+  background: linear-gradient(160deg, #ffffff 0%, #f7faff 100%);
+}
+
+.wc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wc-progress {
+  color: #3b6ef6;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.wc-unit {
+  color: #9aa5b8;
+  font-size: 23rpx;
+}
+
+.quiz-cap {
+  display: block;
+  margin-top: 38rpx;
+  color: #7a869c;
+  font-size: 26rpx;
+}
+
+.quiz-cn {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 62rpx;
+  font-weight: 800;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.quiz-options {
+  display: flex;
+  margin-top: 36rpx;
+  flex-wrap: wrap;
+}
+
+.quiz-option {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 104rpx;
+  margin-bottom: 18rpx;
+  padding: 18rpx 24rpx;
+  align-items: center;
+  border: 3rpx solid #e2e9f4;
+  border-radius: 20rpx;
+  background: #ffffff;
+}
+
+.qo-key {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.qo-text {
+  flex: 1;
+  font-size: 34rpx;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.quiz-write { margin-top: 36rpx; }
+
+.quiz-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 108rpx;
+  padding: 0 28rpx;
+  border: 3rpx solid #cbdcff;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #1c2434;
+  font-size: 42rpx;
+  font-weight: 700;
+}
+
+.quiz-ph {
+  color: #b3bfd2;
+  font-size: 27rpx;
+  font-weight: 400;
+}
+
+.quiz-tip {
+  display: block;
+  margin-top: 14rpx;
+  color: #9aa5b8;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.quiz-submit {
+  width: 100%;
+  margin-top: 24rpx;
+}
+
+.quiz-actions { margin-top: 24rpx; }
+
+.quiz-skip { width: 100%; }
+
+/* ---------- 揭晓答案 ---------- */
+.card-wrap { margin-top: 24rpx; }
+
+.result-banner {
+  margin-bottom: 22rpx;
+  padding: 22rpx 28rpx;
+  border-radius: 20rpx;
+  color: #ffffff;
+}
+
+.banner-ok { background: linear-gradient(90deg, #12a97a, #42c99c); }
+.banner-no { background: linear-gradient(90deg, #e07d33, #f0a760); }
+
+.banner-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.banner-given {
+  display: block;
+  margin-top: 8rpx;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 25rpx;
+}
+
+.word-card {
+  padding: 36rpx;
+  background: linear-gradient(160deg, #ffffff 0%, #f7faff 100%);
+}
+
+.wc-word {
+  display: block;
+  margin-top: 34rpx;
+  font-size: 76rpx;
+  font-weight: 800;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.wc-audio {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.wc-audio button {
+  flex: 1;
+  width: auto;
+  min-height: 84rpx;
+  margin: 0 16rpx 0 0;
+  padding: 0 12rpx;
+  border-radius: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+}
+
+.wc-audio button:last-child { margin-right: 0; }
+
+.audio-main {
+  background: #3b6ef6;
+  color: #ffffff;
+}
+
+.audio-alt {
+  background: #eaf1ff;
+  color: #2f5ede;
+}
+
+.wc-ipa {
+  display: block;
+  margin-top: 28rpx;
+  color: #3b6ef6;
+  font-size: 38rpx;
+}
+
+.wc-syl {
+  display: flex;
+  margin-top: 20rpx;
+  padding: 18rpx 20rpx;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 16rpx;
+  background: #eef4ff;
+}
+
+.wc-syl-label {
+  margin-right: 18rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+}
+
+.wc-syl-item {
+  margin-right: 16rpx;
+  color: #2f5ede;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.stress {
+  color: #e2622c;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.wc-meaning {
+  margin-top: 28rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx dashed #dde7f7;
+}
+
+.wc-cn {
+  display: block;
+  padding: 6rpx 10rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tips {
+  margin-top: 22rpx;
+  padding: 30rpx;
+}
+
+.tips-title {
+  display: block;
+  color: #3b6ef6;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.tip-row {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.tip-dot {
+  margin-right: 12rpx;
+  color: #3b6ef6;
+  font-size: 32rpx;
+  line-height: 1.3;
+}
+
+.tip-text {
+  flex: 1;
+  color: #4a5872;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.tips-foot {
+  display: block;
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx dashed #e6ecf5;
+  color: #9aa5b8;
+  font-size: 22rpx;
+}
+
+.control-bar {
+  display: flex;
+  margin-top: 30rpx;
+}
+
+.control-bar .btn {
+  flex: 1;
+  width: auto;
+  margin-right: 16rpx;
+  font-size: 27rpx;
+}
+
+.control-bar .btn:last-child { margin-right: 0; }
+
+.footnote {
+  display: block;
+  margin-top: 26rpx;
+  color: #9aa5b8;
+  font-size: 22rpx;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* 平板横屏：选项两列，答案卡与发音要点并排 */
+.tablet .quiz-option {
+  width: calc(50% - 14rpx);
+  margin-right: 28rpx;
+  min-height: 120rpx;
+}
+
+.tablet .quiz-option:nth-child(2n) { margin-right: 0; }
+.tablet .quiz-input { height: 128rpx; font-size: 50rpx; }
+.tablet .quiz-cn { font-size: 76rpx; }
+
+.tablet .card-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.tablet .result-banner { width: 100%; }
+
+.tablet .word-card {
+  width: calc(52% - 14rpx);
+  margin-right: 28rpx;
+}
+
+.tablet .tips {
+  width: calc(48% - 14rpx);
+  margin-top: 0;
+}
+
+.tablet .wc-word { font-size: 92rpx; }
+.tablet .wc-ipa { font-size: 44rpx; }
+.tablet .tip-text { font-size: 28rpx; }
+.tablet .head-title { font-size: 52rpx; }

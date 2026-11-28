@@ -1,0 +1,87 @@
+<view class="page result-page {{isTablet ? 'tablet' : ''}} {{isFormal ? 'formal-result' : ''}}" wx:if="{{hasResult}}">
+
+  <!-- 正式考试：成绩单 -->
+  <view class="report-head" wx:if="{{isFormal}}">
+    <text class="report-kicker">PEP 三年级英语 · 单元测试成绩单</text>
+    <view class="report-meta">
+      <text>姓名：{{candidateLabel}}</text>
+      <text>范围：{{scopeLabel}}</text>
+    </view>
+    <view class="report-meta">
+      <text>时间：{{record.dateText}}</text>
+      <text>用时：{{record.durationText}}</text>
+    </view>
+    <view class="seal-line"><text>成 绩 单</text></view>
+  </view>
+
+  <view class="score-card card">
+    <view class="score-left">
+      <text class="score-caption">{{isFormal ? '卷面得分' : '本次正确率'}}</text>
+      <view class="score-row">
+        <text class="score-num">{{record.score}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <text class="score-level">等级 {{record.code}} · {{record.level}}</text>
+      <text class="score-note" wx:if="{{auto}}">考试时间到，系统已自动交卷</text>
+    </view>
+    <view class="stamp">{{record.code}}</view>
+  </view>
+
+  <view class="stat-card card">
+    <view class="stat-item"><text class="stat-value">{{record.total}}</text><text class="stat-name">总题数</text></view>
+    <view class="stat-item"><text class="stat-value stat-good">{{record.correct}}</text><text class="stat-name">答对</text></view>
+    <view class="stat-item"><text class="stat-value stat-bad">{{wrongCount}}</text><text class="stat-name">答错</text></view>
+    <view class="stat-item"><text class="stat-value">{{record.durationText}}</text><text class="stat-name">用时</text></view>
+  </view>
+
+  <view class="encourage card" wx:if="{{!isFormal}}">
+    <text class="encourage-title">练习报告</text>
+    <text class="encourage-text">{{encourage}}</text>
+    <text class="encourage-sub">答错的单词已自动加入错词本，可在「错词本」里集中复习。</text>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">{{isFormal ? '逐题解析' : '逐题回顾'}}</text>
+    <text class="section-note">点 ▶ 可听真人发音（{{accentLabel}}）</text>
+  </view>
+
+  <view class="detail-card card {{item.ok ? '' : 'detail-wrong'}}" wx:for="{{details}}" wx:for-index="di" wx:key="id">
+    <view class="detail-head">
+      <text class="detail-no">第 {{item.id}} 题</text>
+      <text class="detail-type">{{item.typeLabel}}</text>
+      <text class="detail-flag {{item.ok ? 'flag-ok' : 'flag-no'}}">{{item.ok ? '答对' : '答错'}}</text>
+    </view>
+    <text class="detail-prompt">{{item.prompt}}</text>
+    <view class="answer-row">
+      <text class="answer-label">正确答案</text>
+      <text class="answer-value">{{item.answer}}</text>
+      <button class="detail-play" data-index="{{di}}" bindtap="playWord">▶</button>
+    </view>
+    <view class="answer-row" wx:if="{{!item.ok}}">
+      <text class="answer-label">你的答案</text>
+      <text class="answer-value answer-mine">{{item.given}}</text>
+    </view>
+    <view class="detail-teach">
+      <view class="detail-word-row">
+        <text class="detail-word">{{item.word.w}}</text>
+        <text class="detail-ipa">{{item.word.ipa}}</text>
+      </view>
+      <view class="detail-syl">
+        <text class="syl-cap">音节</text>
+        <text class="syl-piece {{s.s === 1 ? 'syl-main' : ''}}" wx:for="{{item.sylView}}" wx:for-item="s" wx:key="key">{{s.t}}</text>
+      </view>
+      <text class="detail-cn">{{item.word.cn}}</text>
+      <view class="detail-tips" wx:if="{{!item.ok}}">
+        <text class="tip-line" wx:for="{{item.word.tips}}" wx:for-item="tip" wx:key="*this">· {{tip}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="result-actions">
+    <button class="btn btn-primary" bindtap="again">再来一次（相同设置）</button>
+    <view class="action-row">
+      <button class="btn btn-outline" bindtap="goMistakes">查看错词本</button>
+      <button class="btn btn-ghost" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

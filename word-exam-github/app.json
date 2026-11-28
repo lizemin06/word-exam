@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/study-select/study-select",
+    "pages/study/study",
+    "pages/setup/setup",
+    "pages/exam/exam",
+    "pages/result/result",
+    "pages/mistakes/mistakes",
+    "pages/records/records",
+    "pages/login/login",
+    "pages/admin/admin"
+  ],
+  "window": {
+    "navigationBarTitleText": "单词小考场",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f7fb",
+    "backgroundTextStyle": "light",
+    "pageOrientation": "auto"
+  },
+  "style": "v2",
+  "resizable": true,
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

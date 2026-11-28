@@ -1,0 +1,757 @@
+.exam-page {
+  padding-top: 28rpx;
+}
+
+.mock-page {
+  background: linear-gradient(180deg, #eaf2ff 0%, #f4f7fb 42%);
+}
+
+.formal-page {
+  background: #ffffff;
+}
+
+/* ---------- 正式考试：试卷抬头 ---------- */
+.paper-head {
+  padding: 4rpx 4rpx 0;
+}
+
+.paper-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.paper-title {
+  flex: 1;
+  padding-right: 16rpx;
+  color: #1b2331;
+  font-size: 29rpx;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.timer {
+  padding: 10rpx 20rpx;
+  border-radius: 10rpx;
+  background: #22304a;
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.timer-danger {
+  background: #b4232f;
+}
+
+.paper-meta {
+  display: flex;
+  margin-top: 18rpx;
+  flex-wrap: wrap;
+}
+
+.paper-meta text {
+  margin-right: 30rpx;
+  color: #5a6476;
+  font-size: 24rpx;
+}
+
+.seal-line {
+  margin-top: 24rpx;
+  padding-top: 14rpx;
+  border-top: 3rpx dashed #aeb6c4;
+  color: #a2aab8;
+  font-size: 21rpx;
+  letter-spacing: 8rpx;
+  text-align: center;
+}
+
+.exam-tools {
+  display: flex;
+  margin: 22rpx 0 20rpx;
+  padding: 16rpx 20rpx;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid #e0e4ec;
+  border-radius: 10rpx;
+  background: #f6f7f9;
+}
+
+.tool-hint {
+  flex: 1;
+  color: #4a5262;
+  font-size: 24rpx;
+}
+
+.tool-btn {
+  width: auto;
+  margin: 0;
+  padding: 8rpx 22rpx;
+  border-radius: 8rpx;
+  background: #22304a;
+  color: #ffffff;
+  font-size: 24rpx;
+  line-height: 2;
+}
+
+/* ---------- 模拟考试：进度条 ---------- */
+.mock-head {
+  padding: 6rpx 10rpx 26rpx;
+}
+
+.mock-kicker {
+  color: #3b6ef6;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.mock-timer {
+  color: #7a869c;
+  font-size: 24rpx;
+}
+
+.progress-track {
+  height: 14rpx;
+  margin-top: 20rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: #d9e6fb;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999rpx;
+  background: linear-gradient(90deg, #3b6ef6, #8b73f0);
+}
+
+.mock-progress {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a869c;
+  font-size: 23rpx;
+}
+
+/* ---------- 题目卡 ---------- */
+.question-card {
+  padding: 36rpx;
+}
+
+.formal-page .question-card {
+  border: 3rpx solid #2b3546;
+  border-radius: 8rpx;
+  box-shadow: none;
+}
+
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.q-no {
+  color: #3b6ef6;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.formal-page .q-no { color: #b4232f; }
+
+.q-type {
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  background: #e7efff;
+  color: #2f5ede;
+  font-size: 23rpx;
+  font-weight: 700;
+}
+
+.formal-page .q-type {
+  background: #22304a;
+  color: #ffffff;
+}
+
+.q-hint {
+  display: block;
+  margin-top: 24rpx;
+  color: #8a95a9;
+  font-size: 24rpx;
+}
+
+.q-prompt {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 56rpx;
+  font-weight: 800;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.q-sub {
+  display: block;
+  margin-top: 14rpx;
+  color: #3b6ef6;
+  font-size: 30rpx;
+}
+
+.formal-page .q-sub { color: #6c7b96; }
+
+.audio-row {
+  display: flex;
+  margin-top: 28rpx;
+}
+
+.audio-row .audio-btn {
+  flex: 1;
+  width: auto;
+  min-height: 80rpx;
+  margin: 0 16rpx 0 0;
+  padding: 0 12rpx;
+  border-radius: 16rpx;
+  background: #e7efff;
+  color: #2f5ede;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 80rpx;
+}
+
+.audio-row .audio-btn:last-child { margin-right: 0; }
+
+.audio-row .audio-alt {
+  background: #f1f4f9;
+  color: #5a6680;
+}
+
+.formal-page .audio-row .audio-btn {
+  background: #22304a;
+  color: #ffffff;
+}
+
+/* ---------- 选项 ---------- */
+.options {
+  display: flex;
+  margin-top: 32rpx;
+  flex-wrap: wrap;
+}
+
+.option {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 112rpx;
+  margin-bottom: 18rpx;
+  padding: 20rpx 24rpx;
+  align-items: center;
+  border: 3rpx solid #e4ebf6;
+  border-radius: 20rpx;
+  background: #ffffff;
+}
+
+.option-key {
+  display: flex;
+  width: 54rpx;
+  height: 54rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef2f9;
+  color: #6c7b96;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.option-text {
+  flex: 1;
+  font-size: 32rpx;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.option-mark {
+  margin-left: 12rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+}
+
+.option-picked {
+  border-color: #3b6ef6;
+  background: #eef4ff;
+}
+
+.option-right {
+  border-color: #12a97a;
+  background: #e8f9f2;
+}
+
+.option-right .option-mark { color: #12a97a; }
+
+.option-wrong {
+  border-color: #e25555;
+  background: #fff0f0;
+}
+
+.option-wrong .option-mark { color: #e25555; }
+
+.formal-page .option {
+  border-color: #cfd5df;
+  border-radius: 8rpx;
+}
+
+.formal-page .option-picked {
+  border-color: #22304a;
+  background: #f0f2f6;
+}
+
+/* ---------- 键盘写单词题 ---------- */
+.write-area {
+  margin-top: 32rpx;
+  padding: 28rpx;
+  border-radius: 22rpx;
+  background: #f7faff;
+  border: 2rpx solid #dce7fa;
+}
+
+.formal-page .write-area {
+  border: 3rpx solid #2b3546;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.write-cap {
+  display: block;
+  margin-bottom: 18rpx;
+  color: #6c7b96;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.write-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 108rpx;
+  padding: 0 28rpx;
+  border: 3rpx solid #cbdcff;
+  border-radius: 18rpx;
+  background: #ffffff;
+  color: #1c2434;
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.formal-page .write-input {
+  border-color: #9aa5b8;
+  border-radius: 8rpx;
+}
+
+.write-ph {
+  color: #b3bfd2;
+  font-size: 28rpx;
+  font-weight: 400;
+}
+
+.write-ok {
+  border-color: #12a97a;
+  background: #e8f9f2;
+}
+
+.write-bad {
+  border-color: #e25555;
+  background: #fff0f0;
+}
+
+.write-tip {
+  display: block;
+  margin-top: 14rpx;
+  color: #9aa5b8;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.write-state {
+  display: block;
+  margin-top: 18rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.state-ok { color: #12a97a; }
+.state-no { color: #d1533f; }
+.state-done { color: #2f5ede; }
+
+.write-actions {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.write-actions .btn {
+  flex: 1;
+  width: auto;
+  margin-right: 16rpx;
+}
+
+.write-actions .btn:last-child { margin-right: 0; }
+
+.teach-mine {
+  display: block;
+  margin-top: 12rpx;
+  color: #d1533f;
+  font-size: 26rpx;
+}
+
+/* ---------- 拼写题 ---------- */
+.spell-area {
+  margin-top: 24rpx;
+}
+
+.spell-slots {
+  display: flex;
+  min-height: 104rpx;
+  margin-top: 30rpx;
+  padding: 18rpx;
+  flex-wrap: wrap;
+  align-items: center;
+  border: 3rpx dashed #cbdcff;
+  border-radius: 18rpx;
+  background: #f8fbff;
+}
+
+.spell-slot {
+  display: flex;
+  min-width: 72rpx;
+  height: 76rpx;
+  margin: 0 12rpx 8rpx 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  background: #3b6ef6;
+  color: #ffffff;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.spell-placeholder {
+  color: #9aa5b8;
+  font-size: 25rpx;
+}
+
+.letter-grid {
+  display: flex;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+}
+
+.letter {
+  display: flex;
+  min-width: 86rpx;
+  height: 86rpx;
+  margin: 0 14rpx 14rpx 0;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #dbe5f5;
+  border-radius: 16rpx;
+  background: #ffffff;
+  color: #2c3a52;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.letter-used {
+  opacity: 0.25;
+}
+
+.spell-actions {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.spell-actions .btn {
+  flex: 1;
+  width: auto;
+  margin-right: 16rpx;
+}
+
+.spell-actions .btn:last-child { margin-right: 0; }
+
+/* ---------- 模拟考试：发音教学卡 ---------- */
+.teach-card {
+  margin-top: 26rpx;
+  overflow: hidden;
+  border-radius: 26rpx;
+  background: #ffffff;
+  box-shadow: 0 12rpx 32rpx rgba(28, 48, 92, 0.1);
+}
+
+.teach-head {
+  display: flex;
+  padding: 22rpx 28rpx;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teach-ok { background: linear-gradient(90deg, #12a97a, #42c99c); }
+.teach-no { background: linear-gradient(90deg, #e07d33, #f0a760); }
+
+.teach-badge {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.teach-answer {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 25rpx;
+}
+
+.teach-body { padding: 30rpx; }
+
+.teach-word-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.teach-word {
+  flex: 1;
+  font-size: 54rpx;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.play-circle {
+  display: flex;
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #3b6ef6;
+  color: #ffffff;
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.teach-ipa {
+  display: block;
+  margin-top: 12rpx;
+  color: #3b6ef6;
+  font-size: 32rpx;
+}
+
+.syl-row {
+  display: flex;
+  margin-top: 24rpx;
+  padding: 18rpx 20rpx;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 16rpx;
+  background: #f5f8ff;
+}
+
+.syl-label {
+  margin-right: 18rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+}
+
+.syl-item {
+  margin-right: 16rpx;
+  color: #2f5ede;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.syl-stress {
+  color: #e2622c;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.teach-cn {
+  display: block;
+  margin-top: 22rpx;
+  font-size: 30rpx;
+  color: #1c2434;
+}
+
+.tips {
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx dashed #e6ecf5;
+}
+
+.tips-title {
+  display: block;
+  color: #3b6ef6;
+  font-size: 26rpx;
+  font-weight: 800;
+}
+
+.tip-row {
+  display: flex;
+  margin-top: 14rpx;
+}
+
+.tip-dot {
+  margin-right: 12rpx;
+  color: #3b6ef6;
+  font-size: 32rpx;
+  line-height: 1.3;
+}
+
+.tip-text {
+  flex: 1;
+  color: #4a5872;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.teach-actions {
+  display: flex;
+  margin-top: 28rpx;
+}
+
+.teach-actions .btn {
+  flex: 1;
+  width: auto;
+  margin-right: 16rpx;
+}
+
+.teach-actions .btn:last-child { margin-right: 0; }
+
+/* ---------- 底部 ---------- */
+.foot-btn {
+  min-height: 88rpx;
+}
+
+.foot-bar {
+  display: flex;
+  margin-top: 32rpx;
+}
+
+.foot-bar .btn {
+  flex: 1;
+  width: auto;
+  margin-right: 16rpx;
+  font-size: 28rpx;
+}
+
+.foot-bar .btn:last-child { margin-right: 0; }
+
+.foot-submit {
+  background: #b4232f;
+  color: #ffffff;
+}
+
+.exit-row {
+  margin-top: 28rpx;
+  text-align: center;
+}
+
+.exit-link {
+  color: #8a95a9;
+  font-size: 24rpx;
+  text-decoration: underline;
+}
+
+/* ---------- 答题卡 ---------- */
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  background: rgba(20, 28, 45, 0.45);
+}
+
+.card-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  box-sizing: border-box;
+  padding: 34rpx 32rpx 48rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background: #ffffff;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheet-title { font-size: 34rpx; font-weight: 800; }
+.sheet-close { color: #8a95a9; font-size: 26rpx; }
+
+.sheet-note {
+  display: block;
+  margin-top: 12rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+}
+
+.card-grid {
+  display: flex;
+  max-height: 46vh;
+  margin-top: 26rpx;
+  flex-wrap: wrap;
+  overflow-y: auto;
+}
+
+.card-cell {
+  display: flex;
+  width: 88rpx;
+  height: 88rpx;
+  margin: 0 16rpx 16rpx 0;
+  align-items: center;
+  justify-content: center;
+  border: 2rpx solid #e2e9f4;
+  border-radius: 14rpx;
+  background: #f6f8fc;
+  color: #8a95a9;
+  font-size: 28rpx;
+}
+
+.cell-done {
+  border-color: #bcd0ff;
+  background: #e7f0ff;
+  color: #2f5ede;
+  font-weight: 700;
+}
+
+.cell-active {
+  border-color: #3b6ef6;
+  border-width: 4rpx;
+}
+
+.sheet-submit {
+  width: 100%;
+  margin-top: 18rpx;
+}
+
+/* ---------- 平板：选项两列、题干更大、教学卡双列 ---------- */
+.tablet .option {
+  width: calc(50% - 14rpx);
+  margin-right: 28rpx;
+  min-height: 130rpx;
+}
+
+.tablet .option:nth-child(2n) { margin-right: 0; }
+
+.tablet .q-prompt { font-size: 68rpx; }
+.tablet .option-text { font-size: 36rpx; }
+.tablet .teach-word { font-size: 66rpx; }
+.tablet .tip-text { font-size: 28rpx; }
+.tablet .card-cell { width: 100rpx; height: 100rpx; }
+.tablet .paper-title { font-size: 34rpx; }
+.tablet .teach-body { padding: 40rpx; }
+.tablet .write-area { padding: 36rpx; }
+.tablet .write-input { height: 128rpx; font-size: 52rpx; }
+.tablet .write-tip { font-size: 25rpx; }
+.tablet .write-actions .btn { min-height: 108rpx; }

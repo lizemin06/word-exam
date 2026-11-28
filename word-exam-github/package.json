@@ -1,0 +1,9 @@
+{
+  "name": "word-exam-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "单词小考场 · 人教版 PEP 英语单词考查与记忆小程序",
+  "dependencies": {
+    "@tencent-ai/workbuddy-cloud-sdk": "dev"
+  }
+}

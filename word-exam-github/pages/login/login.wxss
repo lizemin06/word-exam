@@ -1,0 +1,191 @@
+.login-page {
+  background: linear-gradient(180deg, #eaf2ff 0%, #f4f7fb 46%);
+}
+
+.login-hero {
+  padding: 36rpx 12rpx 34rpx;
+}
+
+.brand {
+  display: block;
+  color: #1c2434;
+  font-size: 52rpx;
+  font-weight: 800;
+}
+
+.brand-sub {
+  display: block;
+  margin-top: 12rpx;
+  color: #3b6ef6;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.brand-note {
+  display: block;
+  margin-top: 18rpx;
+  color: #7a869c;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.login-card {
+  padding: 34rpx;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 34rpx;
+  padding: 8rpx;
+  border-radius: 18rpx;
+  background: #eef3fb;
+}
+
+.tab {
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 14rpx;
+  color: #6c7b96;
+  font-size: 28rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tab-on {
+  background: #ffffff;
+  color: #2f5ede;
+  box-shadow: 0 4rpx 14rpx rgba(28, 48, 92, 0.08);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 14rpx;
+  color: #4a5872;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 96rpx;
+  margin-bottom: 28rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid #dce6f7;
+  border-radius: 16rpx;
+  background: #fafcff;
+  font-size: 30rpx;
+}
+
+.field-ph {
+  color: #b3bfd2;
+  font-size: 26rpx;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+}
+
+.code-input {
+  flex: 1;
+  min-width: 0;
+  margin-right: 16rpx;
+}
+
+.code-btn {
+  width: 220rpx;
+  height: 96rpx;
+  margin: 0 0 28rpx 0;
+  padding: 0 10rpx;
+  border-radius: 16rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 25rpx;
+  font-weight: 700;
+  line-height: 96rpx;
+}
+
+.error-text {
+  display: block;
+  margin-bottom: 20rpx;
+  padding: 16rpx 20rpx;
+  border-radius: 14rpx;
+  background: #fff0f0;
+  color: #c0392b;
+  font-size: 25rpx;
+  line-height: 1.6;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.hint {
+  display: block;
+  margin-top: 24rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.footnote {
+  display: block;
+  margin-top: 32rpx;
+  color: #9aa5b8;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.tablet .login-card { padding: 48rpx; max-width: 900rpx; }
+.tablet .brand { font-size: 64rpx; }
+.tablet .field { height: 108rpx; font-size: 34rpx; }
+.tablet .code-btn { height: 108rpx; line-height: 108rpx; font-size: 28rpx; }
+.tablet .tab { font-size: 32rpx; }
+
+.admin-guide {
+  margin: 0 0 28rpx;
+  padding: 22rpx 26rpx;
+  border-left: 8rpx solid #3b6ef6;
+  border-radius: 16rpx;
+  background: #eef4ff;
+}
+
+.admin-guide-title {
+  display: block;
+  margin-bottom: 8rpx;
+  color: #2d5ad6;
+  font-size: 27rpx;
+  font-weight: 800;
+}
+
+.admin-guide-text {
+  display: block;
+  color: #4a5a75;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.tablet .admin-guide-text { font-size: 28rpx; }
+
+.mini-link {
+  display: block;
+  margin: 12rpx 0 4rpx;
+  color: #2f5ede;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.help-link {
+  display: block;
+  margin-top: 22rpx;
+  padding: 18rpx 0;
+  color: #2f5ede;
+  font-size: 25rpx;
+  text-align: center;
+  text-decoration: underline;
+}
+
+.tablet .mini-link,
+.tablet .help-link { font-size: 29rpx; }

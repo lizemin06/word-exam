@@ -1,0 +1,142 @@
+<view class="page exam-page {{isTablet ? 'tablet' : ''}} {{isFormal ? 'formal-page' : 'mock-page'}}">
+
+  <!-- 正式考试：试卷抬头 + 密封线 + 倒计时 -->
+  <view class="paper-head" wx:if="{{isFormal}}">
+    <view class="paper-title-row">
+      <text class="paper-title">人教版 PEP 三年级英语 · 单词测试卷</text>
+      <text class="timer {{timerDanger ? 'timer-danger' : ''}}">{{timerText}}</text>
+    </view>
+    <view class="paper-meta">
+      <text>姓名：{{candidateLabel}}</text>
+      <text>范围：{{scopeLabel}}</text>
+      <text>共 {{total}} 题</text>
+    </view>
+    <view class="seal-line"><text>密 封 线 内 不 要 答 题</text></view>
+  </view>
+
+  <!-- 模拟考试：轻松进度条 -->
+  <view class="mock-head" wx:else>
+    <view class="between">
+      <text class="mock-kicker">模拟考试 · 边答边学</text>
+      <text class="mock-timer">{{timerText}}</text>
+    </view>
+    <view class="progress-track"><view class="progress-fill" style="width:{{progressPercent}}%"></view></view>
+    <text class="mock-progress">第 {{current + 1}} / {{total}} 题 · 已答 {{answeredCount}} 题 · {{scopeLabel}}</text>
+  </view>
+
+  <view class="exam-tools" wx:if="{{isFormal}}">
+    <text class="tool-hint">第 {{current + 1}} 题 / 共 {{total}} 题 · {{currentQ.typeLabel}}</text>
+    <button class="tool-btn" bindtap="openCard">答题卡 {{answeredCount}}/{{total}}</button>
+  </view>
+
+  <!-- 题目 -->
+  <view class="question-card card" wx:if="{{currentQ}}">
+    <view class="q-head">
+      <text class="q-no">第 {{current + 1}} 题</text>
+      <text class="q-type">{{currentQ.typeLabel}}</text>
+    </view>
+    <text class="q-hint">{{currentQ.hint}}</text>
+    <text class="q-prompt">{{currentQ.prompt}}</text>
+    <text class="q-sub" wx:if="{{currentQ.displaySub}}">{{currentQ.displaySub}}</text>
+
+    <view class="audio-row" wx:if="{{canPlay}}">
+      <button class="audio-btn" bindtap="playWord">▶ 听发音（{{accentLabel}}）</button>
+      <button class="audio-btn audio-alt" bindtap="playOther">听另一种口音</button>
+    </view>
+
+    <!-- 看中文写英文：键盘输入 -->
+    <view class="write-area" wx:if="{{currentQ.input}}">
+      <text class="write-cap">用键盘打出英文单词</text>
+      <input class="write-input {{feedback.show && feedback.ok ? 'write-ok' : ''}} {{feedback.show && !feedback.ok ? 'write-bad' : ''}}"
+        value="{{writeText}}" focus="{{focusWrite}}" disabled="{{feedback.show}}"
+        placeholder="在这里输入英文单词" placeholder-class="write-ph"
+        confirm-type="done" maxlength="30" bindinput="onWriteInput" bindconfirm="submitWrite" />
+      <text class="write-tip">大小写不区分 · 短语中间加空格 · 撇号可省略（如 oclock）</text>
+      <text class="write-state state-ok" wx:if="{{feedback.show && feedback.ok}}">✓ 写对了，下面是发音教学</text>
+      <text class="write-state state-no" wx:if="{{feedback.show && !feedback.ok}}">✕ 再看一遍正确答案：{{currentQ.answer}}</text>
+      <text class="write-state state-done" wx:if="{{!feedback.show && isFormal && writeText}}">✓ 已作答，可点「下一题」或「确认答案」修改</text>
+      <view class="write-actions">
+        <button class="btn btn-primary" wx:if="{{!feedback.show}}" bindtap="submitWrite">确认答案</button>
+        <button class="btn btn-outline" wx:if="{{isFormal}}" bindtap="next">下一题 →</button>
+      </view>
+    </view>
+
+    <view class="options" wx:if="{{!currentQ.input && currentQ.type !== 'spell'}}">
+      <view class="option option-{{item.state}}" wx:for="{{currentQ.opts}}" wx:key="key" data-text="{{item.text}}" bindtap="selectOption">
+        <text class="option-key">{{item.keyText}}</text>
+        <text class="option-text">{{item.text}}</text>
+        <text class="option-mark" wx:if="{{item.state === 'right'}}">✓</text>
+        <text class="option-mark" wx:if="{{item.state === 'wrong'}}">✕</text>
+      </view>
+    </view>
+
+    <view class="spell-area" wx:if="{{!currentQ.input && currentQ.type === 'spell'}}">
+      <view class="spell-slots">
+        <view class="spell-slot" wx:for="{{spellPicked}}" wx:key="pos" data-pos="{{index}}" bindtap="removeLetter">{{item.ch}}</view>
+        <text class="spell-placeholder" wx:if="{{spellPicked.length === 0}}">点下方字母，按顺序拼出单词（点已选字母可撤销）</text>
+      </view>
+      <view class="letter-grid">
+        <view class="letter {{item.used ? 'letter-used' : ''}}" wx:for="{{currentQ.lettersView}}" wx:key="idx" data-idx="{{item.idx}}" data-ch="{{item.ch}}" bindtap="tapLetter">{{item.ch}}</view>
+      </view>
+      <view class="spell-actions">
+        <button class="btn btn-ghost" bindtap="clearSpell">清空</button>
+        <button class="btn btn-primary" bindtap="submitSpell">确认拼写</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模拟考试：答题后的发音教学卡（正式考试不出现） -->
+  <view class="teach-card" wx:if="{{feedback.show}}">
+    <view class="teach-head {{feedback.ok ? 'teach-ok' : 'teach-no'}}">
+      <text class="teach-badge">{{feedback.ok ? '答对了' : '再看一遍'}}</text>
+      <text class="teach-answer">正确答案 {{currentQ.answer}}</text>
+    </view>
+    <view class="teach-body">
+      <view class="teach-word-row">
+        <text class="teach-word">{{currentQ.word.w}}</text>
+        <button class="play-circle" bindtap="playWord">▶</button>
+      </view>
+      <text class="teach-ipa">{{currentQ.word.ipa}}</text>
+      <view class="syl-row">
+        <text class="syl-label">音节拆分</text>
+        <text class="syl-item {{item.s === 1 ? 'syl-stress' : ''}}" wx:for="{{currentQ.sylView}}" wx:key="key">{{item.t}}</text>
+      </view>
+      <text class="teach-cn">{{currentQ.word.cn}}</text>
+      <text class="teach-mine" wx:if="{{!feedback.ok && currentQ.input}}">你写的是：{{selectedText || '未作答'}}</text>
+      <view class="tips">
+        <text class="tips-title">发音教学要点</text>
+        <view class="tip-row" wx:for="{{currentQ.word.tips}}" wx:key="*this">
+          <text class="tip-dot">·</text>
+          <text class="tip-text">{{item}}</text>
+        </view>
+      </view>
+      <view class="teach-actions">
+        <button class="btn btn-soft" bindtap="playOther">听另一种口音</button>
+        <button class="btn btn-primary" bindtap="next">{{nextText}}</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-bar">
+    <button class="btn btn-ghost foot-btn" bindtap="prev">上一题</button>
+    <button class="btn btn-outline foot-btn" wx:if="{{isFormal}}" bindtap="openCard">答题卡</button>
+    <button class="btn btn-outline foot-btn" wx:if="{{!isFormal && !feedback.show}}" bindtap="skip">跳过</button>
+    <button class="btn foot-btn {{isFormal ? 'foot-submit' : 'btn-primary'}}" bindtap="submitExam">{{isFormal ? '交卷' : '结束练习'}}</button>
+  </view>
+
+  <view class="exit-row"><text class="exit-link" bindtap="exitExam">暂存并退出 · 下次可「继续答题」</text></view>
+
+  <!-- 答题卡 -->
+  <view class="mask" wx:if="{{showCard}}" bindtap="closeCard"></view>
+  <view class="card-sheet" wx:if="{{showCard}}">
+    <view class="sheet-head">
+      <text class="sheet-title">答题卡</text>
+      <text class="sheet-close" bindtap="closeCard">关闭</text>
+    </view>
+    <text class="sheet-note">已答 {{answeredCount}} / {{total}} 题 · 灰色为未作答 · 点题号可跳转</text>
+    <view class="card-grid">
+      <view class="card-cell {{item.done ? 'cell-done' : ''}} {{item.active ? 'cell-active' : ''}}" wx:for="{{cardItems}}" wx:key="no" data-index="{{index}}" bindtap="gotoQuestion">{{item.no}}</view>
+    </view>
+    <button class="btn btn-primary sheet-submit" bindtap="submitExam">交卷并查看成绩</button>
+  </view>
+</view>

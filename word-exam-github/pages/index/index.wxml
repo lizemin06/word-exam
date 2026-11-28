@@ -1,0 +1,115 @@
+<view class="page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="hero">
+    <view class="hero-top">
+      <text class="brand">单词小考场</text>
+      <text class="brand-tag">人教版 PEP · 2024 新版</text>
+    </view>
+    <text class="hero-sub">{{gradeLabel || '按年级配套教材'}} · 考查 + 记忆 + 发音教学</text>
+    <view class="stat-row">
+      <view class="stat"><text class="stat-num">{{total}}</text><text class="stat-label">单词</text></view>
+      <view class="stat"><text class="stat-num">{{unitCount}}</text><text class="stat-label">单元</text></view>
+      <view class="stat"><text class="stat-num">{{learnedCount}}</text><text class="stat-label">已学</text></view>
+      <view class="stat"><text class="stat-num">{{mistakeCount}}</text><text class="stat-label">错词</text></view>
+    </view>
+  </view>
+
+  <view class="resume card" wx:if="{{progressText}}">
+    <view class="resume-info">
+      <text class="resume-title">有一场考试还没结束</text>
+      <text class="resume-desc">{{progressText}}</text>
+    </view>
+    <view class="resume-actions">
+      <button class="btn btn-primary" bindtap="continueExam">继续答题</button>
+      <button class="btn btn-ghost" bindtap="discardExam">放弃</button>
+    </view>
+  </view>
+
+  <view class="account-card card">
+    <view class="account-top">
+      <view class="account-left">
+        <text class="account-kicker">已登录 · {{roleLabel}}账号</text>
+        <text class="account-name">{{loginLabel}}</text>
+        <text class="account-grade">当前教材：{{gradeLabel}} · {{catalogCount}} 词 · {{catalogSource === 'cloud' ? '云端教材' : '内置词库'}}</text>
+        <text class="account-grade" wx:if="{{isSuperAdmin}}">此账号登录后自动进入管理后台，可更换教材与分配年级</text>
+      </view>
+      <text class="account-badge" wx:if="{{isAdmin}}">管理</text>
+    </view>
+    <view class="account-actions">
+      <button class="btn btn-soft account-btn" wx:if="{{isAdmin}}" bindtap="switchGrade">切换教材</button>
+      <button class="btn btn-primary account-btn" wx:if="{{isAdmin}}" bindtap="goAdmin">教材与账号管理</button>
+      <button class="btn btn-ghost account-btn" bindtap="logout">退出登录</button>
+    </view>
+    <text class="account-warning" wx:if="{{warning}}">{{warning}}</text>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">记忆与复习</text>
+    <text class="section-note">先学再考，效果更好</text>
+  </view>
+
+  <view class="fun-grid">
+    <view class="fun-card card" bindtap="goStudy">
+      <view class="fun-icon icon-blue">学</view>
+      <text class="fun-title">单词学习</text>
+      <text class="fun-desc">先选册次 · 再作答</text>
+    </view>
+    <view class="fun-card card" bindtap="goMistakes">
+      <view class="fun-icon icon-orange">错</view>
+      <text class="fun-title">错词本</text>
+      <text class="fun-desc">{{mistakeCount}} 个待复习</text>
+    </view>
+    <view class="fun-card card" bindtap="goRecords">
+      <view class="fun-icon icon-green">绩</view>
+      <text class="fun-title">成绩记录</text>
+      <text class="fun-desc">{{recordCount}} 场考试</text>
+    </view>
+  </view>
+
+  <view class="section-head">
+    <text class="section-title">开始考查</text>
+    <text class="section-note">两种模式，规则完全不同</text>
+  </view>
+
+  <view class="mode-grid">
+    <view class="mode-card mode-mock" bindtap="goMock">
+      <view class="mode-head">
+        <view class="mode-badge">练</view>
+        <text class="mode-kicker">PRACTICE · 模拟考试</text>
+      </view>
+      <text class="mode-title">边答边学</text>
+      <text class="mode-desc">看中文用键盘写单词，答完立刻讲解：真人发音、国际音标、音节重音和拼读要点，错了马上进错词本。</text>
+      <view class="mode-foot"><text>题量自定义 · 可反复听 · 随时结束</text><text class="mode-arrow">→</text></view>
+    </view>
+
+    <view class="mode-card mode-formal" bindtap="goFormal">
+      <view class="mode-head">
+        <view class="mode-badge badge-red">考</view>
+        <text class="mode-kicker">FORMAL EXAM · 正式考试</text>
+      </view>
+      <text class="mode-title">闭卷计时</text>
+      <text class="mode-desc">试卷抬头、密封线、自定义时长与答题卡；看中文写英文、答题中不显示音标和答案，交卷后统一出分。</text>
+      <view class="mode-foot"><text>时长自定义 · 答题卡 · 成绩单</text><text class="mode-arrow">→</text></view>
+    </view>
+  </view>
+
+  <view class="settings card">
+    <view class="between setting-row">
+      <view class="setting-info">
+        <text class="setting-title">发音口音</text>
+        <text class="setting-desc">模拟考试、学习卡和错词本中播放</text>
+      </view>
+      <button class="btn btn-soft setting-btn" bindtap="toggleAccent">{{accentLabel}}</button>
+    </view>
+    <view class="divider"></view>
+    <view class="between setting-row">
+      <view class="setting-info">
+        <text class="setting-title">本机记录</text>
+        <text class="setting-desc">成绩 {{recordCount}} 条 · 错词 {{mistakeCount}} 个 · 已学 {{learnedCount}} 词</text>
+      </view>
+      <button class="btn btn-danger setting-btn" bindtap="resetData">重置</button>
+    </view>
+  </view>
+
+  <text class="footnote">账号、年级和教材来自云端；成绩、错词本与学习进度只保存在这台平板上 · 适合平板横屏使用</text>
+</view>

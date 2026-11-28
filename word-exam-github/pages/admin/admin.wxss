@@ -1,0 +1,760 @@
+.admin-page {
+  background: #f4f7fb;
+}
+
+.admin-head {
+  padding: 8rpx 10rpx 26rpx;
+}
+
+.kicker {
+  color: #3b6ef6;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+}
+
+.head-title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.head-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a869c;
+  font-size: 25rpx;
+  line-height: 1.7;
+}
+
+.head-stat {
+  display: block;
+  margin-top: 18rpx;
+  color: #d98616;
+  font-size: 23rpx;
+}
+
+.notice {
+  margin-bottom: 22rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 16rpx;
+  background: #fff7e8;
+  color: #a56a10;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 24rpx;
+  padding: 8rpx;
+  border-radius: 18rpx;
+  background: #e9eff9;
+  white-space: nowrap;
+}
+
+.tab {
+  flex: 1 0 auto;
+  min-width: 210rpx;
+  padding: 20rpx 14rpx;
+  border-radius: 14rpx;
+  color: #6c7b96;
+  font-size: 27rpx;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tab-on {
+  background: #ffffff;
+  color: #2f5ede;
+  box-shadow: 0 4rpx 14rpx rgba(28, 48, 92, 0.08);
+}
+
+.block {
+  margin-bottom: 24rpx;
+  padding: 30rpx;
+}
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 22rpx;
+}
+
+.block-title { font-size: 30rpx; font-weight: 700; }
+.block-note { color: #98a4b8; font-size: 23rpx; white-space: nowrap; margin-left: 16rpx; }
+
+.grade-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.grade-item {
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 16rpx;
+  padding: 22rpx;
+  align-items: center;
+  border: 3rpx solid #e2e9f4;
+  border-radius: 20rpx;
+  background: #fafbfe;
+}
+
+.grade-on {
+  border-color: #3b6ef6;
+  background: #eef4ff;
+}
+
+.grade-info { flex: 1 1 240rpx; min-width: 200rpx; }
+
+.grade-name {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.grade-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+}
+
+.grade-toggle {
+  width: auto;
+  min-height: 64rpx;
+  margin: 0;
+  padding: 0 22rpx;
+  border-radius: 12rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 23rpx;
+  line-height: 64rpx;
+}
+
+.sub-label {
+  display: block;
+  margin: 18rpx 0 14rpx;
+  color: #7a869c;
+  font-size: 24rpx;
+}
+
+.form-row { display: flex; flex-wrap: wrap; }
+
+.form-input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 200rpx;
+  height: 84rpx;
+  margin: 0 12rpx 12rpx 0;
+  padding: 0 20rpx;
+  border: 2rpx solid #dce6f7;
+  border-radius: 14rpx;
+  background: #fafcff;
+  font-size: 25rpx;
+}
+
+.ph { color: #b3bfd2; font-size: 23rpx; }
+
+.add-btn { width: 100%; }
+
+.format-tip {
+  display: block;
+  margin-bottom: 20rpx;
+  color: #7a869c;
+  font-size: 23rpx;
+  line-height: 1.7;
+}
+
+.mono {
+  color: #2f5ede;
+  font-weight: 700;
+}
+
+.paste-area {
+  box-sizing: border-box;
+  width: 100%;
+  height: 240rpx;
+  padding: 20rpx;
+  border: 2rpx solid #dce6f7;
+  border-radius: 16rpx;
+  background: #fafcff;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.parse-line {
+  display: block;
+  margin-top: 14rpx;
+  color: #12a97a;
+  font-size: 25rpx;
+  font-weight: 700;
+}
+
+.parse-errors { margin-top: 10rpx; }
+
+.parse-err {
+  display: block;
+  color: #c0392b;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 22rpx 0;
+}
+
+.mode-chip {
+  flex: 1 1 240rpx;
+  margin-right: 16rpx;
+  margin-bottom: 12rpx;
+  padding: 18rpx 10rpx;
+  border: 2rpx solid #e2e9f4;
+  border-radius: 14rpx;
+  color: #6c7b96;
+  font-size: 25rpx;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.mode-chip:last-child { margin-right: 0; }
+
+.mode-on {
+  border-color: #3b6ef6;
+  background: #eef4ff;
+  color: #2f5ede;
+  font-weight: 700;
+}
+
+.btn-row { display: flex; flex-wrap: wrap; }
+
+.btn-row .btn {
+  flex: 1;
+  min-width: 280rpx;
+  margin: 0 12rpx 12rpx 0;
+}
+
+.account-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #eef2f8;
+}
+
+.account-info { flex: 1 1 100%; min-width: 0; }
+
+/* 窄屏时账号信息占整行，两个操作按钮换到下一行并等分 */
+.account-row .row-btn {
+  flex: 1 1 0;
+  min-width: 180rpx;
+  margin: 14rpx 12rpx 0 0;
+}
+
+.account-row .row-btn:last-child { margin-right: 0; }
+
+.account-name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.account-meta {
+  display: block;
+  margin-top: 6rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.row-btn {
+  width: auto;
+  min-height: 64rpx;
+  margin: 0 0 0 12rpx;
+  padding: 0 18rpx;
+  border-radius: 12rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 22rpx;
+  line-height: 64rpx;
+  white-space: nowrap;
+}
+
+.empty-tip {
+  display: block;
+  padding: 26rpx 0;
+  color: #9aa5b8;
+  font-size: 24rpx;
+  text-align: center;
+}
+
+.home-btn { width: 100%; margin-top: 8rpx; }
+
+.refresh-btn {
+  width: auto;
+  min-height: 62rpx;
+  margin: 0;
+  padding: 0 26rpx;
+  border-radius: 12rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 24rpx;
+  line-height: 62rpx;
+}
+
+/* ---------- 答题数据总览 ---------- */
+.stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.stat-card {
+  box-sizing: border-box;
+  width: calc(50% - 12rpx);
+  margin: 0 24rpx 20rpx 0;
+  padding: 24rpx 20rpx;
+  border-radius: 18rpx;
+  background: #f5f8ff;
+}
+
+.stat-card:nth-child(2n) { margin-right: 0; }
+
+.stat-num {
+  display: block;
+  color: #2f5ede;
+  font-size: 40rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.stat-last { font-size: 27rpx; padding-top: 10rpx; }
+
+.stat-label {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+}
+
+/* ---------- 按学生汇总 ---------- */
+.user-stat {
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+  border: 2rpx solid #e2e9f4;
+  border-radius: 18rpx;
+  background: #fafbfe;
+}
+
+.user-stat-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.user-name {
+  flex: 1;
+  font-size: 28rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.user-grade {
+  margin-left: 16rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 21rpx;
+  white-space: nowrap;
+}
+
+.user-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+}
+
+.user-metrics {
+  display: flex;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 2rpx solid #eef2f8;
+}
+
+.metric {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.metric-val {
+  display: block;
+  color: #33415c;
+  font-size: 26rpx;
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.metric-label {
+  display: block;
+  margin-top: 6rpx;
+  color: #98a4b8;
+  font-size: 20rpx;
+}
+
+/* ---------- 答题明细 ---------- */
+.data-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 12rpx;
+  background: #f5f8ff;
+}
+
+.data-filter { color: #2f5ede; font-size: 24rpx; font-weight: 700; }
+.clear-filter { color: #8a95a9; font-size: 23rpx; }
+
+.record-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 2rpx solid #eef2f8;
+}
+
+.record-main { flex: 1 1 260rpx; min-width: 0; }
+
+.record-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.record-kind {
+  margin-right: 12rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 21rpx;
+  font-weight: 700;
+}
+
+.record-user { font-size: 26rpx; font-weight: 700; word-break: break-all; }
+
+.record-meta {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 21rpx;
+  word-break: break-all;
+}
+
+.record-summary {
+  display: block;
+  margin-top: 8rpx;
+  color: #5a6a85;
+  font-size: 23rpx;
+  word-break: break-all;
+}
+
+.record-side {
+  margin-left: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.record-result {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 800;
+}
+
+.result-ok { color: #12a97a; }
+.result-bad { color: #d9534f; }
+
+.detail-tag {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 21rpx;
+}
+
+/* ---------- 逐题详情弹层 ---------- */
+.mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 10;
+  background: rgba(20, 28, 45, 0.45);
+}
+
+.sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 11;
+  box-sizing: border-box;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 34rpx 32rpx 48rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background: #ffffff;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.sheet-title { font-size: 34rpx; font-weight: 800; }
+.sheet-close { color: #8a95a9; font-size: 26rpx; }
+
+.sheet-info {
+  display: block;
+  margin-bottom: 16rpx;
+  color: #7a869c;
+  font-size: 23rpx;
+  line-height: 1.6;
+}
+
+.sheet-empty {
+  display: block;
+  padding: 24rpx 0;
+  color: #9aa5b8;
+  font-size: 24rpx;
+  line-height: 1.7;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+  border-top: 2rpx solid #eef2f8;
+}
+
+.detail-no {
+  width: 48rpx;
+  color: #98a4b8;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.detail-body { flex: 1; min-width: 0; }
+
+.detail-word {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.detail-cn { color: #8a95a9; font-size: 23rpx; font-weight: 400; }
+
+.detail-line {
+  display: block;
+  margin-top: 6rpx;
+  color: #5a6a85;
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.detail-ok {
+  margin-left: 14rpx;
+  color: #12a97a;
+  font-size: 23rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.detail-bad { color: #d9534f; }
+
+.tablet .block { padding: 40rpx; }
+.tablet .grade-item { width: calc(50% - 14rpx); margin-right: 28rpx; }
+.tablet .grade-item:nth-child(2n) { margin-right: 0; }
+.tablet .paste-area { height: 300rpx; }
+.tablet .head-title { font-size: 54rpx; }
+
+.copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18rpx 0 8rpx;
+}
+
+.copy-label {
+  flex: 1 1 260rpx;
+  min-width: 200rpx;
+  margin-right: 20rpx;
+  color: #5a6a85;
+  font-size: 24rpx;
+  line-height: 1.6;
+}
+
+.tablet .copy-label { font-size: 28rpx; }
+
+.tablet .stat-card {
+  width: calc(33.333% - 18rpx);
+  margin-right: 24rpx;
+  padding: 28rpx 24rpx;
+}
+
+.tablet .stat-card:nth-child(2n) { margin-right: 24rpx; }
+.tablet .stat-card:nth-child(3n) { margin-right: 0; }
+.tablet .stat-num { font-size: 46rpx; }
+.tablet .stat-last { font-size: 30rpx; }
+.tablet .user-stat { padding: 28rpx; }
+.tablet .user-name { font-size: 32rpx; }
+.tablet .metric-val { font-size: 30rpx; }
+.tablet .record-summary { font-size: 26rpx; }
+.tablet .sheet { max-height: 80vh; padding: 40rpx 48rpx 56rpx; }
+.tablet .detail-word { font-size: 31rpx; }
+.tablet .detail-line { font-size: 25rpx; }
+.tablet .tab { font-size: 30rpx; }
+
+/* ---------- 平板 / 横屏：教材页双栏，充分利用大屏宽度 ---------- */
+.tablet .block-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.tablet .block-grid > .block {
+  width: calc(50% - 12rpx);
+  margin-right: 24rpx;
+}
+
+.tablet .block-grid > .block:nth-child(2n) { margin-right: 0; }
+
+.tablet .block-grid > .block:last-child {
+  width: 100%;
+  margin-right: 0;
+}
+
+/* 双栏卡片里的年级列表保持单列，避免再被压窄 */
+.tablet .block-grid .grade-item,
+.tablet .block-grid .grade-item:nth-child(2n) { width: 100%; margin-right: 0; }
+
+/* ---------- 查单词 / 改中文意思 ---------- */
+.word-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.search-input {
+  box-sizing: border-box;
+  flex: 1 1 300rpx;
+  min-width: 0;
+  height: 84rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #dce6f7;
+  border-radius: 14rpx;
+  background: #fafcff;
+  font-size: 26rpx;
+}
+
+.search-btn {
+  flex: 0 0 auto;
+  min-height: 84rpx;
+  margin: 12rpx 0 0 16rpx;
+  padding: 0 30rpx;
+  font-size: 26rpx;
+}
+
+.word-result-head {
+  display: block;
+  margin: 10rpx 0 4rpx;
+  color: #98a4b8;
+  font-size: 22rpx;
+}
+
+.word-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid #eef2f8;
+}
+
+.word-info { flex: 1 1 300rpx; min-width: 0; }
+
+.word-name {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.word-ipa { color: #8a95a9; font-size: 22rpx; font-weight: 400; }
+
+.word-meta {
+  display: block;
+  margin-top: 6rpx;
+  color: #5a6a85;
+  font-size: 23rpx;
+  word-break: break-all;
+}
+
+.word-row .row-btn {
+  flex: 0 0 auto;
+  margin: 10rpx 0 0 12rpx;
+}
+
+.edit-word {
+  display: block;
+  margin-bottom: 20rpx;
+  color: #2f5ede;
+  font-size: 42rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.edit-label {
+  display: block;
+  margin: 16rpx 0 10rpx;
+  color: #6c7b96;
+  font-size: 23rpx;
+}
+
+.edit-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 88rpx;
+  padding: 0 20rpx;
+  border: 2rpx solid #dce6f7;
+  border-radius: 14rpx;
+  background: #fafcff;
+  font-size: 28rpx;
+}
+
+.edit-tip {
+  display: block;
+  margin-top: 14rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+  line-height: 1.6;
+}
+
+.edit-sheet { padding-bottom: 56rpx; }
+.edit-save { width: 100%; margin-top: 28rpx; }
+
+.tablet .search-input { font-size: 30rpx; }
+.tablet .word-name { font-size: 33rpx; }
+.tablet .word-meta { font-size: 26rpx; }

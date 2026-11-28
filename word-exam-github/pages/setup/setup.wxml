@@ -1,0 +1,99 @@
+<view class="page {{isTablet ? 'tablet' : ''}} {{isFormal ? 'formal' : ''}}">
+
+  <view class="setup-head">
+    <text class="kicker">{{isFormal ? 'FORMAL EXAM · 正式考试' : 'PRACTICE · 模拟考试'}}</text>
+    <text class="head-title">{{title}}</text>
+    <text class="head-desc">{{subtitle}}</text>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">1 · 考查范围</text>
+      <text class="block-note">当前 {{poolCount}} 词</text>
+    </view>
+    <view class="chip-row">
+      <view class="chip {{item.active ? 'chip-on' : ''}}" wx:for="{{scopes}}" wx:key="key" data-key="{{item.key}}" bindtap="selectScope">
+        {{item.label}} · {{item.count}}
+      </view>
+    </view>
+    <view class="sub-block">
+      <text class="sub-label">或按单元单独考查</text>
+      <view class="volume-tabs">
+        <view class="volume-tab {{volume === item ? 'volume-on' : ''}}" wx:for="{{volumes}}" wx:key="*this" data-volume="{{item}}" bindtap="selectVolume">{{gradeLabel}}{{item}}</view>
+      </view>
+      <view class="chip-row">
+        <view class="chip chip-unit {{item.active ? 'chip-on' : ''}}" wx:for="{{units}}" wx:key="key" data-key="{{item.key}}" bindtap="selectUnit">{{item.label}} · {{item.count}}词</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">2 · 题量（自定义）</text>
+      <text class="block-note">可填 1~{{countMax}} 题</text>
+    </view>
+    <view class="num-stepper">
+      <button class="step-btn" data-delta="-1" bindtap="stepCount">−</button>
+      <input class="num-input" type="number" value="{{countText}}" bindinput="onCountInput" maxlength="3" />
+      <text class="num-unit">题</text>
+      <button class="step-btn" data-delta="1" bindtap="stepCount">＋</button>
+    </view>
+    <text class="quick-label">常用题量（点一下即可填入）</text>
+    <view class="chip-row">
+      <view class="chip chip-num {{count === item ? 'chip-on' : ''}}" wx:for="{{countQuick}}" wx:key="*this" data-value="{{item}}" bindtap="selectCount">{{item}} 题</view>
+    </view>
+    <text class="block-tip">题数超过所选范围的单词数时，会随机重复抽词。</text>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">3 · 题型</text>
+      <text class="block-note">可多选，随机出题</text>
+    </view>
+    <view class="type-list">
+      <view class="type-item {{item.on ? 'type-on' : ''}}" wx:for="{{types}}" wx:key="key" data-key="{{item.key}}" bindtap="toggleType">
+        <view class="check-box">{{item.on ? '✓' : ''}}</view>
+        <view class="type-text">
+          <text class="type-title">{{item.label}}</text>
+          <text class="type-hint">{{item.hint}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block" wx:if="{{isFormal}}">
+    <view class="block-head">
+      <text class="block-title">4 · 考场设置</text>
+      <text class="block-note">时长自定义</text>
+    </view>
+    <text class="sub-label">考试时长（分钟）</text>
+    <view class="num-stepper">
+      <button class="step-btn" data-delta="-1" bindtap="stepDuration">−</button>
+      <input class="num-input" type="number" value="{{durationText}}" bindinput="onDurationInput" maxlength="3" />
+      <text class="num-unit">分钟</text>
+      <button class="step-btn" data-delta="5" bindtap="stepDuration">＋</button>
+    </view>
+    <text class="quick-label">常用时长（点一下即可填入）</text>
+    <view class="chip-row">
+      <view class="chip chip-num {{duration === item ? 'chip-on' : ''}}" wx:for="{{durationQuick}}" wx:key="*this" data-value="{{item}}" bindtap="selectDuration">{{item}} 分钟</view>
+    </view>
+    <text class="block-tip">可填 1~{{durationMax}} 分钟，时间到会自动交卷。</text>
+    <text class="sub-label name-label">考生姓名（选填，显示在试卷抬头）</text>
+    <input class="name-input" value="{{candidateName}}" bindinput="onNameInput" placeholder="例如：小明" maxlength="12" />
+    <view class="rules">
+      <text class="rules-title">考场须知</text>
+      <view class="rule-item" wx:for="{{rules}}" wx:key="*this">
+        <text class="rule-dot">{{index + 1}}</text>
+        <text class="rule-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="start-bar">
+    <view class="summary">
+      <text class="summary-line">{{scopeLabel}} · {{count}} 题</text>
+      <text class="summary-sub">{{isFormal ? '限时 ' + duration + ' 分钟 · 交卷出分' : '不限时 · 每题即时讲解'}}</text>
+    </view>
+    <button class="btn start-btn {{isFormal ? 'start-formal' : 'btn-primary'}}" bindtap="start">{{isFormal ? '开始正式考试' : '开始模拟练习'}}</button>
+  </view>
+</view>

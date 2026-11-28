@@ -1,0 +1,161 @@
+page {
+  min-height: 100%;
+  background: #f4f7fb;
+  color: #1c2434;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+button {
+  border-radius: 18rpx;
+}
+
+button::after {
+  border: none;
+}
+
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32rpx 28rpx 72rpx;
+}
+
+/* 竖版窄屏兜底：弹性行允许换行，避免固定宽度按钮把文字挤成一根竖条 */
+.block-head,
+.account-row,
+.record-row,
+.user-stat-top,
+.copy-row,
+.grade-item,
+.mode-row,
+.detail-item,
+.data-toolbar,
+.stat-grid,
+.form-row,
+.btn-row,
+.user-metrics,
+.record-title {
+  flex-wrap: wrap;
+}
+
+.card {
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 2rpx solid #e9eef6;
+  border-radius: 28rpx;
+  box-shadow: 0 8rpx 28rpx rgba(28, 48, 92, 0.05);
+}
+
+.muted {
+  color: #7a869c;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1c2434;
+}
+
+button.btn {
+  display: flex;
+  width: auto;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 96rpx;
+  padding: 0 32rpx;
+  border-radius: 22rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.btn-primary {
+  background: #3b6ef6;
+  color: #ffffff;
+}
+
+.btn-soft {
+  background: #eaf1ff;
+  color: #2f5ede;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: #3b6ef6;
+  border: 2rpx solid #cbdcff;
+}
+
+.btn-ghost {
+  background: #f1f4f9;
+  color: #5a6680;
+}
+
+.btn-danger {
+  background: #fff0f0;
+  color: #c0392b;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 40rpx;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 88rpx;
+  color: #c7d4eb;
+}
+
+.empty-title {
+  margin-top: 24rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.empty-desc {
+  margin-top: 14rpx;
+  color: #8a95a9;
+  font-size: 26rpx;
+  line-height: 1.7;
+}
+
+/* 平板：更宽松的留白与更大的点击区域 */
+.tablet .page {
+  padding-left: 64rpx;
+  padding-right: 64rpx;
+  padding-bottom: 96rpx;
+}
+
+.tablet .btn {
+  min-height: 108rpx;
+  font-size: 32rpx;
+}

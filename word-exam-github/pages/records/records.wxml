@@ -1,0 +1,43 @@
+<view class="page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="rec-head">
+    <text class="kicker">SCORE HISTORY · 成绩记录</text>
+    <text class="head-title">每一次考试都留痕</text>
+    <text class="head-desc">成绩只保存在这台设备上；最近 50 场会保留，重置数据可一次清空。</text>
+  </view>
+
+  <view class="rec-summary card">
+    <view class="rec-stat"><text class="rec-stat-num">{{count}}</text><text class="rec-stat-label">考试场次</text></view>
+    <view class="rec-stat"><text class="rec-stat-num rec-good">{{bestScore}}</text><text class="rec-stat-label">最高得分</text></view>
+  </view>
+
+  <view class="rec-list" wx:if="{{count > 0}}">
+    <view class="rec-card card {{item.mode === 'formal' ? 'rec-formal' : ''}}" wx:for="{{records}}" wx:key="id">
+      <view class="rec-top">
+        <view class="rec-badge {{item.mode === 'formal' ? 'badge-formal' : ''}}">{{item.modeLabel}}</view>
+        <text class="rec-date">{{item.dateText}}</text>
+        <text class="rec-score">{{item.score}}<text class="rec-score-unit">分</text></text>
+      </view>
+      <view class="rec-mid">
+        <text class="rec-scope">{{item.scopeLabel}}</text>
+        <text class="rec-level">{{item.code}} · {{item.level}}</text>
+      </view>
+      <view class="rec-foot">
+        <text>共 {{item.total}} 题</text>
+        <text>对 {{item.correct}}</text>
+        <text>错 {{item.wrong}}</text>
+        <text>用时 {{item.durationText}}</text>
+        <text class="rec-auto" wx:if="{{item.auto}}">自动交卷</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:else>
+    <text class="empty-icon">○</text>
+    <text class="empty-title">还没有考试记录</text>
+    <text class="empty-desc">完成一场模拟考试或正式考试后，成绩单就会出现在这里。</text>
+    <button class="btn btn-primary empty-btn" bindtap="goHome">去首页开考</button>
+  </view>
+
+  <button class="btn btn-danger clear-btn" wx:if="{{count > 0}}" bindtap="clearAll">清空成绩记录</button>
+</view>

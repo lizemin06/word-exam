@@ -1,0 +1,229 @@
+<view class="page admin-page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="admin-head">
+    <text class="kicker">ADMIN · 后台管理</text>
+    <text class="head-title">教材、账号与答题数据</text>
+    <text class="head-desc">新增年级教材、批量导入或替换单词表，搜索并修改单词的中文意思，给账号分配年级，并在这里查看每个学生每次答题的成绩与逐题作答。</text>
+    <text class="head-stat" wx:if="{{catalogSource === 'builtin'}}">当前使用内置词库；导入后自动切换为云端教材</text>
+  </view>
+
+  <view class="notice" wx:if="{{notice}}">{{notice}}</view>
+
+  <scroll-view class="tabs" scroll-x enable-flex>
+    <view class="tab {{tab === 'material' ? 'tab-on' : ''}}" data-tab="material" bindtap="switchTab">教材与词库</view>
+    <view class="tab {{tab === 'accounts' ? 'tab-on' : ''}}" data-tab="accounts" bindtap="switchTab">账号与年级</view>
+    <view class="tab {{tab === 'data' ? 'tab-on' : ''}}" data-tab="data" bindtap="switchTab">答题数据</view>
+  </scroll-view>
+
+  <block wx:if="{{tab === 'material'}}">
+    <view class="block-grid">
+      <view class="card block">
+        <view class="block-head">
+          <text class="block-title">1 · 教材（年级）</text>
+          <text class="block-note">点卡片设为当前编辑目标</text>
+        </view>
+        <view class="grade-list">
+          <view class="grade-item {{gradeIndex === index ? 'grade-on' : ''}}" wx:for="{{grades}}" wx:key="key" data-index="{{index}}" bindtap="selectGrade">
+            <view class="grade-info">
+              <text class="grade-name">{{item.label}}</text>
+              <text class="grade-meta">{{item.publisher}} · {{item.key}} · {{item.wordCount}} 词</text>
+            </view>
+            <button class="grade-toggle" catchtap="toggleGradeActive" data-index="{{index}}">{{item.active ? '停用' : '启用'}}</button>
+          </view>
+        </view>
+        <text class="sub-label">新增一套教材</text>
+        <view class="form-row">
+          <input class="form-input" value="{{newKey}}" bindinput="onNewKey" placeholder="标识，如 pep_g4" placeholder-class="ph" />
+          <input class="form-input" value="{{newLabel}}" bindinput="onNewLabel" placeholder="名称，如 四年级" placeholder-class="ph" />
+          <input class="form-input" value="{{newPublisher}}" bindinput="onNewPublisher" placeholder="版本，如 人教版 PEP" placeholder-class="ph" />
+        </view>
+        <view class="copy-row">
+          <text class="copy-label">同时复制「{{gradeLabel}}」的单词作为起点（建好后再粘贴整套替换）</text>
+          <switch checked="{{copyWords}}" bindchange="toggleCopy" color="#3b6ef6" />
+        </view>
+        <button class="btn btn-soft add-btn" bindtap="createGrade" loading="{{busy}}">新增教材</button>
+      </view>
+
+      <view class="card block">
+        <view class="block-head">
+          <text class="block-title">2 · 批量导入 / 更换单词表</text>
+          <text class="block-note">目标：{{gradeLabel}} · 现有 {{wordCount}} 词</text>
+        </view>
+        <text class="format-tip">从 Excel 直接复制粘贴，每行一列：<text class="mono">单词 / 音标 / 中文 / 册次 / 单元号 / 单元标题</text>；后三列可省略，默认「上册 · Unit 1」。带表头会自动跳过。要改单个单词的中文意思，用下面第 3 块搜索修改即可。</text>
+        <textarea class="paste-area" value="{{pasteText}}" bindinput="onPaste" placeholder="name&#9;/neɪm/&#9;名字&#9;上册&#9;1&#9;Unit 1 Making friends" placeholder-class="ph" />
+        <text class="parse-line" wx:if="{{parseCount > 0}}">已识别 {{parseCount}} 个单词</text>
+        <view class="parse-errors" wx:if="{{parseErrors.length > 0}}">
+          <text class="parse-err" wx:for="{{parseErrors}}" wx:key="*this">{{item}}</text>
+        </view>
+        <view class="mode-row">
+          <view class="mode-chip {{importMode === 'append' ? 'mode-on' : ''}}" data-mode="append" bindtap="setImportMode">追加导入（保留原有）</view>
+          <view class="mode-chip {{importMode === 'replace' ? 'mode-on' : ''}}" data-mode="replace" bindtap="setImportMode">替换整套教材</view>
+        </view>
+        <view class="btn-row">
+          <button class="btn btn-primary" bindtap="doImport" loading="{{busy}}">导入到「{{gradeLabel}}」</button>
+          <button class="btn btn-outline" bindtap="seedBuiltin">恢复内置三年级 225 词</button>
+        </view>
+      </view>
+
+      <view class="card block">
+        <view class="block-head">
+          <text class="block-title">3 · 查单词 / 改中文意思</text>
+          <text class="block-note">目标：{{gradeLabel}}</text>
+        </view>
+        <text class="format-tip">输入英文单词（支持不完整拼写）或中文意思搜索，找到后点「改意思」即可修改汉语释义；保存会写回云端教材，学生端下次进入即生效。</text>
+        <view class="word-search">
+          <input class="search-input" value="{{wordKeyword}}" bindinput="onWordKeyword" bindconfirm="searchWord" confirm-type="search" placeholder="例如 name、na 或 名字" placeholder-class="ph" />
+          <button class="btn btn-soft search-btn" bindtap="searchWord" loading="{{wordSearching}}">搜索</button>
+        </view>
+        <text class="word-result-head" wx:if="{{wordSearched}}">找到 {{wordResults.length}} 个单词{{wordResultMore}}</text>
+        <view class="word-row" wx:for="{{wordResults}}" wx:key="id">
+          <view class="word-info">
+            <text class="word-name">{{item.word}} <text class="word-ipa">{{item.ipa}}</text></text>
+            <text class="word-meta">{{item.cn}} · {{item.volume}} Unit {{item.unit_no}} {{item.unit_title}}</text>
+          </view>
+          <button class="row-btn" data-id="{{item.id}}" data-word="{{item.word}}" data-cn="{{item.cn}}" bindtap="openEditCn">改意思</button>
+        </view>
+        <text class="empty-tip" wx:if="{{wordSearched && wordResults.length === 0}}">没有找到匹配的单词，换个关键词或先切换教材试试。</text>
+        <text class="empty-tip" wx:if="{{!wordSearched}}">输入关键词后点「搜索」，留空搜索可列出前 80 个单词。</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:if="{{tab === 'accounts'}}">
+    <view class="card block">
+      <view class="block-head">
+        <text class="block-title">账号与年级分配</text>
+        <text class="block-note">共 {{accounts.length}} 个账号</text>
+      </view>
+      <text class="format-tip">学生用自己的邮箱或手机号注册后会出现在这里；给它分配年级，该账号登录后就会加载对应教材。想看某个学生的成绩，切到「答题数据」点他的名字。</text>
+      <view class="account-row" wx:for="{{accounts}}" wx:key="owner_id">
+        <view class="account-info">
+          <text class="account-name">{{item.login_key}}</text>
+          <text class="account-meta">年级 {{item.grade_key}} · {{item.isAdmin ? '管理员' : '学生'}}{{item.display_name ? ' · ' + item.display_name : ''}}</text>
+        </view>
+        <button class="row-btn" data-index="{{index}}" bindtap="chooseAccountGrade">改年级</button>
+        <button class="row-btn" data-index="{{index}}" bindtap="toggleAdmin">{{item.isAdmin ? '取消管理员' : '设为管理员'}}</button>
+      </view>
+      <text class="empty-tip" wx:if="{{accounts.length === 0}}">还没有账号登录过。</text>
+    </view>
+  </block>
+
+  <block wx:if="{{tab === 'data'}}">
+    <view class="notice" wx:if="{{dataError}}">{{dataError}}</view>
+    <view class="card block">
+      <view class="block-head">
+        <text class="block-title">答题数据总览</text>
+        <button class="refresh-btn" bindtap="refreshData" loading="{{dataLoading}}">刷新</button>
+      </view>
+      <view class="stat-grid">
+        <view class="stat-card">
+          <text class="stat-num">{{statUsers}}</text>
+          <text class="stat-label">有记录的学生</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{statTotal}}</text>
+          <text class="stat-label">答题记录总数</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{statExams}}</text>
+          <text class="stat-label">考试交卷次数</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{statAvg}}</text>
+          <text class="stat-label">考试平均分</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num">{{statAccuracy}}%</text>
+          <text class="stat-label">整体正确率</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-num stat-last">{{statLast}}</text>
+          <text class="stat-label">最近一次答题</text>
+        </view>
+      </view>
+      <text class="format-tip">交卷成绩和单词学习作答会自动上传；断网时先存在平板上，联网后自动补传。统计与明细基于最近 1000 条记录。点学生可只看他的记录，点考试明细可查看逐题作答。</text>
+    </view>
+
+    <view class="card block">
+      <view class="block-head">
+        <text class="block-title">按学生汇总</text>
+        <text class="block-note">共 {{userStats.length}} 人</text>
+      </view>
+      <view class="user-stat" wx:for="{{userStats}}" wx:key="login_key" data-user="{{item.login_key}}" bindtap="selectUser">
+        <view class="user-stat-top">
+          <text class="user-name">{{item.name_text}}</text>
+          <text class="user-grade">{{item.grade_text}}</text>
+        </view>
+        <text class="user-meta">{{item.count_text}} · 最近 {{item.last_text}}</text>
+        <view class="user-metrics">
+          <view class="metric"><text class="metric-val">{{item.avg_text}}</text><text class="metric-label">平均分</text></view>
+          <view class="metric"><text class="metric-val">{{item.best_text}}</text><text class="metric-label">最高分</text></view>
+          <view class="metric"><text class="metric-val">{{item.accuracy_text}}</text><text class="metric-label">正确率</text></view>
+          <view class="metric"><text class="metric-val">{{item.wrong_text}}</text><text class="metric-label">需复习</text></view>
+        </view>
+      </view>
+      <text class="empty-tip" wx:if="{{userStats.length === 0}}">还没有答题记录。学生交卷或做完单词学习后，这里会自动出现数据。</text>
+    </view>
+
+    <view class="card block">
+      <view class="block-head">
+        <text class="block-title">答题明细</text>
+        <text class="block-note">最多显示最近 200 条</text>
+      </view>
+      <view class="data-toolbar">
+        <text class="data-filter">筛选：{{filterLabel}}</text>
+        <text class="clear-filter" wx:if="{{filterUser}}" bindtap="clearFilter">清除筛选</text>
+      </view>
+      <view class="record-row" wx:for="{{recordRows}}" wx:key="client_id" data-index="{{index}}" bindtap="openDetail">
+        <view class="record-main">
+          <view class="record-title">
+            <text class="record-kind">{{item.kind_text}}</text>
+            <text class="record-user">{{item.user_text}}</text>
+          </view>
+          <text class="record-meta">{{item.time_text}} · {{item.scope_label}}</text>
+          <text class="record-summary">{{item.summary_text}}</text>
+        </view>
+        <view class="record-side">
+          <text class="record-result {{item.ok ? 'result-ok' : 'result-bad'}}">{{item.result_text}}</text>
+          <text class="detail-tag" wx:if="{{item.has_detail}}">逐题 ›</text>
+        </view>
+      </view>
+      <text class="empty-tip" wx:if="{{recordRows.length === 0}}">这个筛选下还没有答题记录。</text>
+    </view>
+  </block>
+
+  <button class="btn btn-ghost home-btn" bindtap="goHome">返回首页</button>
+
+  <view class="mask" wx:if="{{sheet}}" bindtap="closeDetail"></view>
+  <view class="sheet" wx:if="{{sheet}}">
+    <view class="sheet-head">
+      <text class="sheet-title">{{sheetTitle}}</text>
+      <text class="sheet-close" bindtap="closeDetail">关闭</text>
+    </view>
+    <text class="sheet-info">{{sheetInfo}}</text>
+    <text class="sheet-empty" wx:if="{{sheetEmpty}}">{{sheetEmpty}}</text>
+    <view class="detail-item" wx:for="{{sheetItems}}" wx:key="no">
+      <text class="detail-no">{{item.no}}</text>
+      <view class="detail-body">
+        <text class="detail-word">{{item.word}} <text class="detail-cn">{{item.cn}}</text></text>
+        <text class="detail-line">题型：{{item.type}} · {{item.prompt}}</text>
+        <text class="detail-line">正确答案：{{item.answer}}</text>
+        <text class="detail-line">学生作答：{{item.given}}</text>
+      </view>
+      <text class="detail-ok {{item.ok ? '' : 'detail-bad'}}">{{item.ok_text}}</text>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{editSheet}}" bindtap="closeEditSheet"></view>
+  <view class="sheet edit-sheet" wx:if="{{editSheet}}">
+    <view class="sheet-head">
+      <text class="sheet-title">修改中文意思</text>
+      <text class="sheet-close" bindtap="closeEditSheet">关闭</text>
+    </view>
+    <text class="edit-word">{{editWord}}</text>
+    <text class="edit-label">新的汉语释义</text>
+    <input class="edit-input" value="{{editCn}}" focus="{{editSheet}}" maxlength="60" bindinput="onEditCn" bindconfirm="saveEditCn" placeholder="例如：名字；姓名" placeholder-class="ph" />
+    <text class="edit-tip">只修改中文意思，单词、音标、单元保持不变。保存后管理员本机立即刷新，学生下次进入或重新登录即可看到新释义。</text>
+    <button class="btn btn-primary edit-save" bindtap="saveEditCn" loading="{{busy}}">保存并同步到云端教材</button>
+  </view>
+</view>

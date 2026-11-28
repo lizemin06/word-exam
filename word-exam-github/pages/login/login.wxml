@@ -1,0 +1,43 @@
+<view class="page login-page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="login-hero">
+    <text class="brand">单词小考场</text>
+    <text class="brand-sub">人教版 PEP · 按年级配套教材</text>
+    <text class="brand-note">登录后会自动加载你所在年级的单词表，学习记录和错词本按账号分开保存。</text>
+  </view>
+
+  <view class="card login-card">
+    <view class="tabs">
+      <view class="tab {{tab === 'login' ? 'tab-on' : ''}}" data-tab="login" bindtap="switchTab">账号登录</view>
+      <view class="tab {{tab === 'register' ? 'tab-on' : ''}}" data-tab="register" bindtap="switchTab">注册新账号</view>
+    </view>
+
+    <view class="admin-guide" wx:if="{{isAdminAccount && tab === 'register'}}">
+      <text class="admin-guide-title">管理员首次启用</text>
+      <text class="admin-guide-text">账号已为你填好。设置密码 → 获取验证码 → 填入 → 点「注册并登录」，成功后自动进入管理后台。学生请点下方「我是学生」换成自己的手机号或邮箱。</text>
+    </view>
+
+    <text class="field-label">账号（邮箱或手机号）</text>
+    <input class="field" value="{{account}}" bindinput="onAccount" placeholder="name@school.com 或 13800138000" placeholder-class="field-ph" />
+    <text class="mini-link" wx:if="{{isAdminAccount}}" bindtap="clearAccount">我是学生 · 清空老师账号</text>
+
+    <text class="field-label">密码</text>
+    <input class="field" password="{{true}}" value="{{password}}" bindinput="onPassword" placeholder="至少 6 位" placeholder-class="field-ph" />
+
+    <block wx:if="{{tab === 'register'}}">
+      <text class="field-label">验证码</text>
+      <view class="code-row">
+        <input class="field code-input" type="number" value="{{code}}" bindinput="onCode" placeholder="输入收到的验证码" placeholder-class="field-ph" />
+        <button class="code-btn" bindtap="sendCode" disabled="{{sending}}">{{codeBtnText}}</button>
+      </view>
+    </block>
+
+    <text class="error-text" wx:if="{{errorText}}">{{errorText}}</text>
+
+    <button class="btn btn-primary submit-btn" bindtap="submit" loading="{{busy}}" disabled="{{busy}}">{{tab === 'login' ? '登录' : '注册并登录'}}</button>
+    <text class="hint">{{hint}}</text>
+    <text class="help-link" bindtap="showHelp">登录不了 / 听不到发音？点这里看原因</text>
+  </view>
+
+  <text class="footnote">账号与教材由老师在「教材与账号管理」中分配年级</text>
+</view>

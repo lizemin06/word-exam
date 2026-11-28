@@ -1,0 +1,61 @@
+<view class="page select-page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="select-head">
+    <text class="kicker">STEP 1 / 2 · 选择册次</text>
+    <text class="head-title">今天学哪一册？</text>
+    <text class="head-desc">先选册次和单元，再进入单词卡。每张卡片会先让你选出或写出答案，答完才显示正确单词、音标和发音教学。</text>
+    <text class="head-stat">已学 {{learnedCount}} 词</text>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">1 · 册次</text>
+    </view>
+    <view class="vol-grid">
+      <view class="vol-card {{volume === item.key ? 'vol-on' : ''}}" wx:for="{{volumes}}" wx:key="key" data-volume="{{item.key}}" bindtap="selectVolume">
+        <text class="vol-name">{{item.label}}</text>
+        <text class="vol-count">{{item.count}} 词 · {{item.unitCount}} 个单元</text>
+        <text class="vol-tag">{{volume === item.key ? '✓ 已选择' : '点此选择'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">2 · 单元</text>
+      <text class="block-note">{{unitTitle}} · {{unitCount}} 词</text>
+    </view>
+    <view class="unit-grid">
+      <view class="unit-card {{item.active ? 'unit-on' : ''}}" wx:for="{{units}}" wx:key="key" data-key="{{item.key}}" bindtap="selectUnit">
+        <text class="unit-label">{{item.label}}</text>
+        <text class="unit-title">{{item.title}}</text>
+        <text class="unit-count">{{item.count}} 词</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card block">
+    <view class="block-head">
+      <text class="block-title">3 · 答题方式</text>
+    </view>
+    <view class="mode-grid">
+      <view class="mode-item {{mode === 'choice' ? 'mode-on' : ''}}" data-mode="choice" bindtap="selectMode">
+        <text class="mode-name">① 选出答案</text>
+        <text class="mode-desc">看中文意思，从 4 个单词里选出正确的一个</text>
+      </view>
+      <view class="mode-item {{mode === 'write' ? 'mode-on' : ''}}" data-mode="write" bindtap="selectMode">
+        <text class="mode-name">② 键盘拼写</text>
+        <text class="mode-desc">看中文意思，用键盘把英文单词打出来</text>
+      </view>
+    </view>
+    <text class="block-tip">两种方式都是「先作答、后揭晓」，答错会自动加入错词本。</text>
+  </view>
+
+  <view class="start-bar">
+    <view class="summary">
+      <text class="summary-line">{{summary}}</text>
+      <text class="summary-sub">答完一张卡，才会出现正确单词和发音教学</text>
+    </view>
+    <button class="btn btn-primary start-btn" bindtap="start">开始学习 →</button>
+  </view>
+</view>

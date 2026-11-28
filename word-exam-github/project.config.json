@@ -1,0 +1,23 @@
+{
+  "description": "人教版PEP三年级英语单词考查与记忆小程序（模拟考试 / 正式考试 / 发音教学）",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": ".workbuddy"
+      }
+    ],
+    "include": []
+  },
+  "setting": {
+    "bundle": false,
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": false
+  },
+  "compileType": "miniprogram",
+  "appid": "touristappid",
+  "projectname": "word-exam",
+  "miniprogramRoot": "./"
+}

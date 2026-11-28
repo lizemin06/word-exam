@@ -1,0 +1,403 @@
+.hero {
+  box-sizing: border-box;
+  padding: 40rpx 36rpx 30rpx;
+  border-radius: 32rpx;
+  background: linear-gradient(135deg, #3b6ef6 0%, #5f7cf8 55%, #8b73f0 100%);
+  color: #ffffff;
+  box-shadow: 0 16rpx 36rpx rgba(59, 110, 246, 0.2);
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 46rpx;
+  font-weight: 800;
+  letter-spacing: 2rpx;
+}
+
+.brand-tag {
+  margin-left: 18rpx;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 22rpx;
+}
+
+.hero-sub {
+  display: block;
+  margin-top: 12rpx;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 26rpx;
+}
+
+.stat-row {
+  display: flex;
+  margin-top: 36rpx;
+}
+
+.stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  border-right: 2rpx solid rgba(255, 255, 255, 0.2);
+}
+
+.stat:last-child {
+  border-right: none;
+}
+
+.stat-num {
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.stat-label {
+  margin-top: 6rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 22rpx;
+}
+
+.resume {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 28rpx;
+  padding: 28rpx;
+  border-color: #c9dcff;
+  background: #f7faff;
+}
+
+.resume-info {
+  flex: 1;
+  min-width: 320rpx;
+}
+
+.resume-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.resume-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #6c7b96;
+  font-size: 25rpx;
+}
+
+.resume-actions {
+  display: flex;
+  margin-top: 20rpx;
+}
+
+.resume-actions .btn {
+  min-height: 80rpx;
+  margin-right: 16rpx;
+  font-size: 27rpx;
+}
+
+/* 账号 / 年级教材信息卡 */
+.account-card {
+  margin-top: 28rpx;
+  padding: 28rpx;
+  border-color: #dce7fb;
+  background: #ffffff;
+}
+
+.account-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.account-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-kicker {
+  display: block;
+  color: #3b6ef6;
+  font-size: 23rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.account-name {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 32rpx;
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.account-grade {
+  display: block;
+  margin-top: 8rpx;
+  color: #6c7b96;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.account-badge {
+  margin-left: 16rpx;
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e7f0ff;
+  color: #2f62d8;
+  font-size: 22rpx;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 24rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #eef1f6;
+}
+
+.account-btn {
+  flex: 1;
+  min-width: 180rpx;
+  min-height: 80rpx;
+  margin: 0 12rpx 0 0;
+  padding: 0 18rpx;
+  font-size: 25rpx;
+}
+
+.account-btn:last-child {
+  margin-right: 0;
+}
+
+.account-warning {
+  display: block;
+  margin-top: 18rpx;
+  padding: 14rpx 18rpx;
+  border-radius: 14rpx;
+  background: #fff5e7;
+  color: #a4650d;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.tablet .account-card { padding: 36rpx; }
+.tablet .account-name { font-size: 38rpx; }
+.tablet .account-grade { font-size: 27rpx; }
+.tablet .account-btn { min-height: 92rpx; font-size: 28rpx; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  margin: 44rpx 8rpx 20rpx;
+}
+
+.section-note {
+  margin-left: 16rpx;
+  color: #8a95a9;
+  font-size: 24rpx;
+}
+
+.mode-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.mode-card {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 20rpx;
+  padding: 34rpx;
+  border-radius: 30rpx;
+  color: #ffffff;
+}
+
+.mode-mock {
+  background: linear-gradient(135deg, #3d7bff 0%, #6b62e8 100%);
+  box-shadow: 0 14rpx 30rpx rgba(76, 105, 233, 0.18);
+}
+
+.mode-formal {
+  background: linear-gradient(135deg, #22304a 0%, #3b4c68 100%);
+  box-shadow: 0 14rpx 30rpx rgba(34, 48, 74, 0.18);
+}
+
+.mode-head {
+  display: flex;
+  align-items: center;
+}
+
+.mode-badge {
+  display: flex;
+  width: 64rpx;
+  height: 64rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18rpx;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.badge-red {
+  background: #b4232f;
+}
+
+.mode-kicker {
+  margin-left: 18rpx;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+}
+
+.mode-title {
+  display: block;
+  margin-top: 26rpx;
+  font-size: 42rpx;
+  font-weight: 800;
+}
+
+.mode-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 26rpx;
+  line-height: 1.65;
+}
+
+.mode-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 25rpx;
+}
+
+.mode-arrow {
+  font-size: 34rpx;
+}
+
+.fun-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.fun-card {
+  box-sizing: border-box;
+  width: calc(33.33% - 14rpx);
+  margin-right: 21rpx;
+  padding: 26rpx 16rpx;
+  text-align: center;
+}
+
+.fun-card:nth-child(3n) {
+  margin-right: 0;
+}
+
+.fun-icon {
+  display: flex;
+  width: 72rpx;
+  height: 72rpx;
+  margin: 0 auto 16rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22rpx;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.icon-blue { background: #e7f0ff; color: #2f62d8; }
+.icon-orange { background: #fff2dd; color: #d98616; }
+.icon-green { background: #e4f8ef; color: #159a6c; }
+
+.fun-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 700;
+}
+
+.fun-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+}
+
+.settings {
+  margin-top: 36rpx;
+  padding: 12rpx 28rpx;
+}
+
+.setting-row {
+  padding: 24rpx 0;
+}
+
+.setting-info {
+  flex: 1;
+  padding-right: 16rpx;
+}
+
+.setting-title {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 700;
+}
+
+.setting-desc {
+  display: block;
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.setting-btn {
+  min-height: 76rpx;
+  padding: 0 26rpx;
+  font-size: 26rpx;
+  white-space: nowrap;
+}
+
+.divider {
+  height: 2rpx;
+  background: #eef1f6;
+}
+
+.footnote {
+  display: block;
+  margin: 28rpx 0 0;
+  color: #9aa5b8;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+/* 平板横屏：两大入口并排，卡片更高更舒展 */
+.tablet .mode-card {
+  width: calc(50% - 14rpx);
+  margin-right: 28rpx;
+  padding: 44rpx;
+  min-height: 340rpx;
+}
+
+.tablet .mode-card:nth-child(2n) {
+  margin-right: 0;
+}
+
+.tablet .mode-title { font-size: 50rpx; }
+.tablet .mode-desc { font-size: 29rpx; }
+.tablet .brand { font-size: 56rpx; }
+.tablet .stat-num { font-size: 52rpx; }
+.tablet .fun-card { padding: 34rpx 20rpx; }
+.tablet .fun-title { font-size: 30rpx; }
+.tablet .fun-desc { font-size: 25rpx; }
+.tablet .resume-info { min-width: 60%; }
+.tablet .section-title { font-size: 36rpx; }

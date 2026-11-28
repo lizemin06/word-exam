@@ -1,0 +1,101 @@
+<view class="page study-page {{isTablet ? 'tablet' : ''}}">
+
+  <view class="study-head">
+    <text class="kicker">STEP 2 / 2 · 单词卡</text>
+    <text class="head-title">先作答，再看答案</text>
+    <text class="head-desc">每张卡片先给出中文意思，请你选出或写出英文单词；作答后才会显示正确单词、音标、音节和发音教学。</text>
+  </view>
+
+  <view class="picker-bar card">
+    <view class="bar-info">
+      <text class="bar-unit">{{volume}} · Unit {{unitNo}} · {{unitTitle}}</text>
+      <text class="bar-progress">{{progressText}} · 已学 {{learnedCount}} 词</text>
+    </view>
+    <button class="btn btn-soft bar-btn" bindtap="changeUnit">← 换册次 / 单元</button>
+  </view>
+
+  <view class="mode-switch">
+    <view class="ms-item {{mode === 'choice' ? 'ms-on' : ''}}" data-mode="choice" bindtap="switchMode">① 选出答案</view>
+    <view class="ms-item {{mode === 'write' ? 'ms-on' : ''}}" data-mode="write" bindtap="switchMode">② 键盘拼写</view>
+  </view>
+
+  <!-- 未作答：只显示中文意思与答题区，正确答案完全隐藏 -->
+  <view class="quiz-card card" wx:if="{{current && !revealed}}">
+    <view class="wc-top">
+      <text class="wc-progress">{{progressText}}</text>
+      <text class="wc-unit">{{current.v}} · Unit {{current.u}}</text>
+    </view>
+    <text class="quiz-cap">这个意思用英语怎么说？</text>
+    <text class="quiz-cn">{{current.cn}}</text>
+
+    <view class="quiz-options" wx:if="{{mode === 'choice'}}">
+      <view class="quiz-option" wx:for="{{options}}" wx:key="key" data-text="{{item.text}}" bindtap="chooseOption">
+        <text class="qo-key">{{item.letter}}</text>
+        <text class="qo-text">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view class="quiz-write" wx:if="{{mode === 'write'}}">
+      <input class="quiz-input" value="{{writeText}}" focus="{{mode === 'write' && !revealed}}"
+        placeholder="在这里用键盘打出英文单词" placeholder-class="quiz-ph"
+        confirm-type="done" maxlength="30" bindinput="onWriteInput" bindconfirm="submitWrite" />
+      <text class="quiz-tip">大小写不区分 · 短语中间加空格 · 不会可点下方「直接看答案」</text>
+      <button class="btn btn-primary quiz-submit" bindtap="submitWrite">确认答案</button>
+    </view>
+
+    <view class="quiz-actions">
+      <button class="btn btn-ghost quiz-skip" bindtap="showAnswer">不会 · 直接看答案</button>
+    </view>
+  </view>
+
+  <!-- 作答后：揭晓正确答案卡 -->
+  <view class="card-wrap" wx:if="{{current && revealed}}">
+    <view class="result-banner {{ok ? 'banner-ok' : 'banner-no'}}">
+      <text class="banner-title">{{ok ? '✓ 答对了' : '再看一遍正确答案'}}</text>
+      <text class="banner-given" wx:if="{{!ok}}">你的答案：{{picked}}</text>
+    </view>
+
+    <view class="word-card card">
+      <view class="wc-top">
+        <text class="wc-progress">{{progressText}}</text>
+        <text class="wc-unit">{{current.v}} · Unit {{current.u}}</text>
+      </view>
+      <text class="wc-word">{{current.w}}</text>
+      <view class="wc-audio">
+        <button class="audio-main" catchtap="play">▶ 听发音（{{accentLabel}}）</button>
+        <button class="audio-alt" catchtap="playOther">另一种口音</button>
+      </view>
+      <text class="wc-ipa">{{current.ipa}}</text>
+      <view class="wc-syl">
+        <text class="wc-syl-label">音节拆分</text>
+        <text class="wc-syl-item {{item.s === 1 ? 'stress' : ''}}" wx:for="{{sylView}}" wx:key="key">{{item.t}}</text>
+      </view>
+      <view class="wc-meaning">
+        <text class="wc-cn">{{current.cn}}</text>
+      </view>
+    </view>
+
+    <view class="tips card">
+      <text class="tips-title">发音教学要点</text>
+      <view class="tip-row" wx:for="{{current.tips}}" wx:key="*this">
+        <text class="tip-dot">·</text>
+        <text class="tip-text">{{item}}</text>
+      </view>
+      <text class="tips-foot">主重音音节用橙色标出，读得更响、更长一点。</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!current}}">
+    <text class="empty-icon">○</text>
+    <text class="empty-title">这个单元还没有单词</text>
+    <text class="empty-desc">点上方「换册次 / 单元」重新选一个。</text>
+  </view>
+
+  <view class="control-bar" wx:if="{{current}}">
+    <button class="btn btn-ghost" bindtap="prev">上一个</button>
+    <button class="btn {{marked ? 'btn-danger' : 'btn-outline'}}" wx:if="{{revealed}}" bindtap="markHard">{{marked ? '移出错词本' : '没记住'}}</button>
+    <button class="btn btn-primary" bindtap="next">下一个 →</button>
+  </view>
+
+  <text class="footnote" wx:if="{{current}}">答错或直接看答案都会自动加入错词本，之后可以「只考这些词」</text>
+</view>

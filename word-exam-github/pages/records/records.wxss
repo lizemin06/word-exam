@@ -1,0 +1,148 @@
+.rec-head { padding: 8rpx 10rpx 26rpx; }
+
+.kicker {
+  color: #159a6c;
+  font-size: 22rpx;
+  font-weight: 800;
+  letter-spacing: 3rpx;
+}
+
+.head-title {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 44rpx;
+  font-weight: 800;
+}
+
+.head-desc {
+  display: block;
+  margin-top: 12rpx;
+  color: #7a869c;
+  font-size: 25rpx;
+  line-height: 1.65;
+}
+
+.rec-summary {
+  display: flex;
+  padding: 28rpx;
+}
+
+.rec-stat {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rec-stat-num {
+  font-size: 56rpx;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.rec-good { color: #159a6c; }
+
+.rec-stat-label {
+  margin-top: 8rpx;
+  color: #8a95a9;
+  font-size: 23rpx;
+}
+
+.rec-list {
+  display: flex;
+  margin-top: 24rpx;
+  flex-wrap: wrap;
+}
+
+.rec-card {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+}
+
+.rec-formal { border-color: #d5dbe5; }
+
+.rec-top {
+  display: flex;
+  align-items: center;
+}
+
+.rec-badge {
+  padding: 6rpx 18rpx;
+  border-radius: 999rpx;
+  background: #eaf1ff;
+  color: #2f5ede;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+
+.badge-formal {
+  background: #fdeef0;
+  color: #a3202b;
+}
+
+.rec-date {
+  flex: 1;
+  margin-left: 16rpx;
+  color: #9aa5b8;
+  font-size: 22rpx;
+}
+
+.rec-score {
+  color: #2f5ede;
+  font-size: 48rpx;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rec-formal .rec-score { color: #b4232f; }
+
+.rec-score-unit {
+  margin-left: 6rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+  font-weight: 400;
+}
+
+.rec-mid {
+  display: flex;
+  margin-top: 18rpx;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rec-scope { font-size: 26rpx; font-weight: 600; }
+.rec-level { color: #6c7b96; font-size: 24rpx; }
+
+.rec-foot {
+  display: flex;
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  flex-wrap: wrap;
+  border-top: 2rpx dashed #e6ecf5;
+}
+
+.rec-foot text {
+  margin-right: 24rpx;
+  color: #8a95a9;
+  font-size: 22rpx;
+}
+
+.rec-auto { color: #c0392b; }
+
+.empty-btn { margin-top: 32rpx; }
+
+.clear-btn {
+  width: 100%;
+  margin-top: 12rpx;
+}
+
+/* 平板：成绩两列 */
+.tablet .rec-card {
+  width: calc(50% - 14rpx);
+  margin-right: 28rpx;
+}
+
+.tablet .rec-card:nth-child(2n) { margin-right: 0; }
+.tablet .head-title { font-size: 52rpx; }
